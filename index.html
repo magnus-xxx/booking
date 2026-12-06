@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Nam Booking — Đề xuất Nâng cấp &amp; Tối ưu Hệ thống Vận hành</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --bg-sand: #F4F0E8;
+      --border: #E5E0D5;
+      --brand: #0F5C4D;
+      --brand-hover: #0B463A;
+      --brand-soft: #E8F3F0;
+      --amber: #C68A28;
+      --amber-soft: #FDF6E9;
+      --alert: #C0483E;
+      --alert-soft: #FDF0EE;
+      --text-main: #1B2624;
+      --text-sub: #54635F;
+      --shadow-canvas: 0 20px 50px rgba(15, 92, 77, 0.08), 0 2px 10px rgba(27, 38, 36, 0.04);
+      --shadow-card: 0 4px 14px rgba(27, 38, 36, 0.05);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 6% 8%, rgba(15, 92, 77, 0.055) 0%, transparent 38%),
+        radial-gradient(circle at 94% 90%, rgba(198, 138, 40, 0.065) 0%, transparent 40%);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* ================= HEADER ================= */
+    .topbar {
+      height: 62px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 30;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 12px rgba(15, 92, 77, 0.22);
+    }
+
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-center {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 440px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid rgba(15, 92, 77, 0.2);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    /* ================= STAGE & CANVAS ================= */
+    .stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px;
+      position: relative;
+    }
+
+    .slide-canvas {
+      width: 100%;
+      max-width: 1280px;
+      height: 100%;
+      max-height: 790px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-canvas);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-accent-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--brand-hover) 0%, var(--brand) 52%, var(--amber) 100%);
+      flex-shrink: 0;
+    }
+
+    .slide-viewport {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 26px 38px 26px;
+      scroll-behavior: smooth;
+    }
+
+    .slide-viewport::-webkit-scrollbar { width: 6px; }
+    .slide-viewport::-webkit-scrollbar-track { background: transparent; }
+    .slide-viewport::-webkit-scrollbar-thumb { background: #D7D0C3; border-radius: 999px; }
+
+    .slide {
+      display: none;
+      animation: slideFade 0.24s ease-out;
+      min-height: 100%;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= FOOTER ================= */
+    .bottombar {
+      height: 62px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(250, 248, 244, 0.95);
+      gap: 14px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn-prev {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .nav-btn-prev:hover:not(:disabled) {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .nav-btn-next {
+      background: var(--brand);
+      color: #FFFFFF;
+      border: 1px solid var(--brand);
+      box-shadow: 0 4px 12px rgba(15, 92, 77, 0.2);
+    }
+    .nav-btn-next:hover:not(:disabled) {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+    .nav-btn:disabled { opacity: 0.36; cursor: not-allowed; box-shadow: none; }
+
+    .bottom-center {
+      flex: 1;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 6px;
+      background: #E8E2D6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--amber) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .dots-track {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      justify-content: center;
+    }
+
+    .dot-btn {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #D5CEC0;
+      transition: all 0.2s ease;
+    }
+    .dot-btn:hover { background: var(--amber); transform: scale(1.2); }
+    .dot-btn.active { width: 26px; background: var(--brand); }
+
+    .dot-tooltip {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--text-main);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.16s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      z-index: 50;
+    }
+    .dot-btn:hover .dot-tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ================= DRAWER ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 38, 36, 0.34);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 60;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 390px;
+      max-width: 92vw;
+      background: var(--bg-page);
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(27, 38, 36, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-panel.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+    }
+    .drawer-head h3 { font-size: 17px; font-weight: 800; color: var(--brand); }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all 0.16s ease;
+    }
+    .drawer-item:hover { border-color: var(--brand); background: var(--brand-soft); }
+    .drawer-item.active { border-color: var(--brand); background: var(--brand); color: #FFFFFF; }
+
+    .drawer-num {
+      font-size: 12px;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-sand);
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+    .drawer-item.active .drawer-num { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
+    .drawer-item-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+    .drawer-item-sub { font-size: 11.5px; opacity: 0.78; margin-top: 2px; }
+
+    /* ================= SHARED UI ================= */
+    .slide-header { margin-bottom: 18px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .eyebrow-amber { color: #8F5E0E; background: var(--amber-soft); }
+    .eyebrow-alert { color: var(--alert); background: var(--alert-soft); }
+
+    .slide-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-lead {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-top: 6px;
+      line-height: 1.55;
+      max-width: 920px;
+    }
+
+    .pill-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-sand);
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .pill-tab {
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      transition: all 0.16s ease;
+    }
+    .pill-tab:hover { color: var(--brand); }
+    .pill-tab.active {
+      background: var(--brand);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 92, 77, 0.22);
+    }
+
+    .detail-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .detail-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    /* ================= SLIDE 1: COVER ================= */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .cover-hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.78fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .cover-title {
+      font-size: 35px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .cover-title span { color: var(--brand); }
+
+    .cover-desc {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .cover-panel {
+      background: linear-gradient(145deg, var(--brand-soft) 0%, var(--bg-sand) 58%, var(--amber-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .cover-pillar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    .cover-pillar-badge {
+      min-width: 46px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cover-pillar-badge.amber { background: var(--amber); }
+
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+
+    .ladder-card {
+      text-align: left;
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .ladder-card:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+    .ladder-step-num {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .ladder-card h4 { font-size: 14px; font-weight: 700; color: var(--text-main); line-height: 1.35; }
+    .ladder-card p { font-size: 12.5px; color: var(--text-sub); line-height: 1.45; }
+
+    /* ================= SLIDE 2: HIỆN TRẠNG & 4 NÚT THẮT ================= */
+    .flow-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .flow-node {
+      flex: 1;
+      min-width: 145px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+    .flow-node.warn { border-color: rgba(192, 72, 62, 0.35); background: var(--alert-soft); }
+    .flow-arrow { color: var(--alert); font-weight: 800; font-size: 15px; flex-shrink: 0; }
+
+    .pain-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      flex: 1;
+      align-items: start;
+    }
+
+    .pain-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .pain-card {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+    .pain-card:hover { border-color: var(--alert); background: #FFFDFC; }
+    .pain-card.active {
+      border-color: var(--alert);
+      background: var(--alert-soft);
+      box-shadow: 0 5px 15px rgba(192, 72, 62, 0.12);
+    }
+
+    .pain-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--alert);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pain-card.active .pain-num { background: var(--alert); color: #FFFFFF; border-color: var(--alert); }
+
+    .pain-detail {
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* ================= SLIDE 3: CSKH + PHONE MOCKUP ================= */
+    .cskh-layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: start;
+      flex: 1;
+    }
+
+    .milestone-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .milestone-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+    .milestone-btn:hover { border-color: var(--brand); }
+    .milestone-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      box-shadow: 0 5px 15px rgba(15, 92, 77, 0.1);
+    }
+
+    .milestone-step {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-sand);
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .milestone-btn.active .milestone-step { background: var(--brand); color: #FFFFFF; }
+
+    .phone-frame {
+      background: #1B2624;
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 0 18px 36px rgba(27, 38, 36, 0.16);
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .phone-screen {
+      background: #F4F6F5;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 415px;
+    }
+
+    .phone-topbar {
+      background: var(--brand);
+      color: #FFFFFF;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .phone-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .zns-card {
+      background: #FFFFFF;
+      border-radius: 13px;
+      border: 1px solid #DDE5E2;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .zns-card-head {
+      padding: 10px 13px;
+      background: var(--brand-soft);
+      border-bottom: 1px solid #D3E7E1;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .zns-card-body { padding: 13px; font-size: 12.5px; line-height: 1.55; color: var(--text-main); }
+
+    .zns-kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #E5E7EB;
+      font-size: 12px;
+    }
+    .zns-kv:last-child { border-bottom: none; }
+
+    .zns-action-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .star-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .star-btn {
+      flex: 1;
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .star-btn.bad.active, .star-btn.bad:hover { background: var(--alert); color: #FFFFFF; border-color: var(--alert); }
+    .star-btn.good.active, .star-btn.good:hover { background: var(--brand); color: #FFFFFF; border-color: var(--brand); }
+
+    /* ================= SLIDE 4: THU THẬP THÔNG TIN ================= */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .compare-col {
+      border-radius: 15px;
+      padding: 17px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .compare-old { background: #FFF9F8; border-color: rgba(192, 72, 62, 0.28); }
+    .compare-new { background: #F3FAF7; border-color: rgba(15, 92, 77, 0.28); }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: #FFFFFF;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-badge.old { background: var(--alert-soft); color: var(--alert); }
+    .step-badge.new { background: var(--brand-soft); color: var(--brand); }
+
+    .result-strip {
+      margin-top: 13px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(198, 138, 40, 0.32);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    /* ================= SLIDE 5: 5 PHÂN HỆ TRUNG TÂM ================= */
+    .core-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .core-arch-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.56fr 0.76fr;
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 13px;
+    }
+
+    .arch-side-col {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .arch-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+    }
+
+    .io-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .io-chip.active-io {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: #7D510A;
+    }
+
+    .core-hub-box {
+      background: linear-gradient(180deg, var(--brand-soft) 0%, #F7FBF9 100%);
+      border: 1.5px solid rgba(15, 92, 77, 0.32);
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .subsys-btn {
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .subsys-btn:hover { border-color: var(--brand); }
+    .subsys-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(15, 92, 77, 0.22);
+    }
+
+    .subsys-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .subsys-btn.active .subsys-num { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
+
+    .core-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    /* Slide 5 Mode 2: Traceability */
+    .trace-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .trace-case-btn {
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      transition: all 0.16s ease;
+    }
+    .trace-case-btn:hover { border-color: var(--brand); }
+    .trace-case-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .trace-steps-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .trace-step-btn {
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      transition: all 0.16s ease;
+    }
+    .trace-step-btn:hover { border-color: var(--brand); }
+    .trace-step-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .trace-record-card {
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 17px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+
+    .kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .kv-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #EFEADF;
+      vertical-align: top;
+    }
+    .kv-table tr:last-child td { border-bottom: none; }
+    .kv-table td:first-child { width: 38%; color: var(--text-sub); font-weight: 600; background: #FCFBF8; }
+
+    /* ================= SLIDE 6: 4 APPS ================= */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .app-tab-card {
+      text-align: left;
+      padding: 15px;
+      border-radius: 15px;
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: all 0.16s ease;
+    }
+    .app-tab-card:hover { border-color: var(--brand); background: #FFFFFF; }
+    .app-tab-card.active {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(15, 92, 77, 0.22);
+    }
+
+    .app-detail-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 17px;
+      flex: 1;
+    }
+
+    /* ================= SLIDE 7: 4-LAYER BIG PICTURE ================= */
+    .story-summary {
+      background: var(--brand-soft);
+      border: 1px solid rgba(15, 92, 77, 0.22);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.5;
+      margin: 10px 0 11px;
+    }
+
+    .eco-layout {
+      display: grid;
+      grid-template-columns: 1.48fr 0.62fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .eco-layers { display: flex; flex-direction: column; gap: 6px; }
+
+    .eco-layer {
+      border-radius: 13px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+    }
+
+    .eco-layer-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+
+    .eco-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .eco-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+
+    .eco-node {
+      text-align: left;
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+      transition: all 0.16s ease;
+    }
+    .eco-node:hover { border-color: var(--brand); transform: translateY(-1px); }
+    .eco-node.highlighted { border-color: var(--brand); background: var(--brand-soft); }
+    .eco-node.selected { border-color: var(--brand); background: var(--brand); color: #FFFFFF; }
+    .eco-node.dimmed { opacity: 0.3; }
+
+    .eco-arrow-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 8px;
+      color: var(--amber);
+    }
+
+    .eco-inspector {
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ================= SLIDE 8: BENCHMARKS ================= */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-top: 12px;
+      background: #FFFFFF;
+    }
+
+    table.bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 820px;
+    }
+
+    .bench-table th {
+      text-align: left;
+      padding: 10px 11px;
+      background: var(--bg-sand);
+      color: var(--text-main);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bench-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #EFEADF;
+      color: var(--text-sub);
+      vertical-align: middle;
+      line-height: 1.4;
+    }
+    .bench-table tr:last-child td { border-bottom: none; }
+    .bench-table tr.highlight-row td {
+      background: var(--brand-soft);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .badge-yes { color: var(--brand); font-weight: 700; }
+    .badge-part { color: #9A640E; font-weight: 600; }
+    .badge-no { color: var(--alert); font-weight: 600; }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 13px;
+    }
+
+    .lesson-card {
+      background: var(--amber-soft);
+      border: 1px solid rgba(198, 138, 40, 0.3);
+      border-radius: 13px;
+      padding: 13px 15px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    /* ================= SLIDE 9: ROADMAP & 5 BỘ PHẬN ================= */
+    .phase-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .phase-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      transition: all 0.16s ease;
+    }
+    .phase-btn:hover { border-color: var(--brand); }
+    .phase-btn.active {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #FFFFFF;
+      box-shadow: 0 7px 18px rgba(15, 92, 77, 0.22);
+    }
+
+    .phase-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #8F5E0E;
+      margin-bottom: 6px;
+    }
+    .phase-btn.active .phase-pill { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
+
+    .phase-detail-box {
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .dept-compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    /* ================= SLIDE 10: SUMMARY & CHECKLIST ================= */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .principle-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .checklist-box {
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .check-item:hover { border-color: var(--brand); }
+    .check-item.checked {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      background: #FFFFFF;
+    }
+    .check-item.checked .check-box { background: var(--brand); }
+    .check-item.checked .check-text { text-decoration: line-through; opacity: 0.78; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1040px) {
+      .topbar-center { display: none; }
+      .stage { padding: 12px 14px; }
+      .slide-viewport { padding: 20px 22px 24px; }
+      .cover-hero, .pain-layout, .cskh-layout, .compare-grid, .core-arch-grid, .trace-record-card, .eco-layout, .lesson-grid, .dept-compare-box {
+        grid-template-columns: 1fr;
+      }
+      .ladder-grid, .apps-grid { grid-template-columns: repeat(2, 1fr); }
+      .core-detail-grid, .app-detail-panel, .phase-cards, .principles-grid, .trace-picker { grid-template-columns: 1fr; }
+      .trace-steps-bar { grid-template-columns: repeat(2, 1fr); }
+      .eco-grid-4, .eco-grid-5 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 0 12px; height: 56px; }
+      .brand-sub, .btn-label-hide { display: none; }
+      .slide-title { font-size: 21px; }
+      .cover-title { font-size: 26px; }
+      .ladder-grid, .apps-grid, .trace-steps-bar { grid-template-columns: 1fr; }
+      .bottombar { padding: 0 12px; height: 58px; }
+      .nav-btn { padding: 8px 12px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">AN</div>
+      <div class="brand-text">
+        <span class="brand-title">An Nam Booking</span>
+        <span class="brand-sub">Đề xuất Nâng cấp &amp; Tối ưu Hệ thống Vận hành</span>
+      </div>
+    </div>
+
+    <div class="topbar-center" id="topbarStageTitle">Trang bìa — Tổng quan Mục tiêu</div>
+
+    <div class="topbar-actions">
+      <div class="slide-counter" id="slideCounter">01 / 10</div>
+      <button class="icon-btn" id="openDrawerBtn" type="button" aria-label="Mở mục lục slide">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span class="btn-label-hide">Mục lục</span>
+      </button>
+      <button class="icon-btn" id="fullscreenBtn" type="button" aria-label="Toàn màn hình">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+        <span class="btn-label-hide" id="fullscreenLabel">Toàn màn hình</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CANVAS ================= -->
+  <main class="stage" id="touchStage">
+    <div class="slide-canvas">
+      <div class="slide-accent-bar"></div>
+      <div class="slide-viewport" id="slideViewport">
+
+        <!-- ======================================================= -->
+        <!-- SLIDE 1: TRANG BÌA                                      -->
+        <!-- ======================================================= -->
+        <section class="slide active" data-slide="0">
+          <div class="cover-wrap">
+            <div class="cover-hero">
+              <div>
+                <div class="eyebrow">Đề xuất Nâng cấp &amp; Tối ưu Hệ thống</div>
+                <h1 class="cover-title">
+                  <span>An Nam Booking</span> — Lộ trình Tối ưu &amp; Xây dựng Hệ thống Vận hành Đồng bộ
+                </h1>
+                <p class="cover-desc">
+                  Giải quyết bài toán vận hành thủ công từ khâu tiếp nhận khách hàng đến điều phối nhà cung cấp; chuyển đổi từ website đăng tin một chiều thành hệ thống quản trị khép kín cho Tour, Workshop và Đối tác hai chiều.
+                </p>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                  <button type="button" class="nav-btn nav-btn-next" style="padding:12px 22px; font-size:14.5px;" onclick="goToSlide(1)">
+                    Bắt đầu trình bày &rarr;
+                  </button>
+                  <button type="button" class="nav-btn nav-btn-prev" style="padding:12px 18px; font-size:13.5px;" onclick="toggleDrawer(true)">
+                    Xem mục lục 10 slide
+                  </button>
+                </div>
+              </div>
+
+              <div class="cover-panel">
+                <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--brand);">3 Mục tiêu cốt lõi của hệ thống</div>
+                <div class="cover-pillar">
+                  <div class="cover-pillar-badge">01</div>
+                  <div>
+                    <div style="font-size:13.5px; font-weight:700;">Bỏ chép tay, giảm thao tác lặp lại</div>
+                    <div style="font-size:12px; color:var(--text-sub);">Tự động hóa chăm sóc khách hàng, đọc yêu cầu và xác nhận dịch vụ với nhà cung cấp.</div>
+                  </div>
+                </div>
+                <div class="cover-pillar">
+                  <div class="cover-pillar-badge amber">02</div>
+                  <div>
+                    <div style="font-size:13.5px; font-weight:700;">Quản lý đồng thời Tour &amp; Workshop</div>
+                    <div style="font-size:12px; color:var(--text-sub);">Kiểm soát lịch chạy, khung giờ và nguồn lực dùng chung (HDV, nghệ nhân, xe, phòng) trên 1 lõi.</div>
+                  </div>
+                </div>
+                <div class="cover-pillar">
+                  <div class="cover-pillar-badge">03</div>
+                  <div>
+                    <div style="font-size:13.5px; font-weight:700;">Minh bạch Đối tác &amp; Tài chính</div>
+                    <div style="font-size:12px; color:var(--text-sub);">Quản lý đồng bộ nhà cung cấp đầu vào, đại lý đầu ra và tự chốt lãi gộp từng chuyến/buổi.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-sub); margin-bottom:10px;">
+                4 Định hướng chính (Bấm vào từng thẻ để nhảy nhanh tới phần tương ứng)
+              </div>
+              <div class="ladder-grid">
+                <button class="ladder-card" type="button" onclick="goToSlide(2)">
+                  <div class="ladder-step-num"><span>Định hướng 1</span><span>Slide 03 &rarr;</span></div>
+                  <h4>Tối ưu CSKH tự động</h4>
+                  <p>Gửi vé QR, nhắc lịch Zalo ZNS và phân luồng đánh giá 1–5 sao thông minh.</p>
+                </button>
+                <button class="ladder-card" type="button" onclick="goToSlide(3)">
+                  <div class="ladder-step-num"><span>Định hướng 2</span><span>Slide 04 &rarr;</span></div>
+                  <h4>Tối ưu Thu thập &amp; Nhập liệu</h4>
+                  <p>AI đọc email/tin nhắn, xác nhận NCC 1 chạm và quét hóa đơn hiện trường.</p>
+                </button>
+                <button class="ladder-card" type="button" onclick="goToSlide(4)">
+                  <div class="ladder-step-num"><span>Định hướng 3</span><span>Slide 05 &rarr;</span></div>
+                  <h4>Hệ thống Quản trị Trung tâm</h4>
+                  <p>5 phân hệ lõi cho sản phẩm, lịch/nguồn lực, CRM, điều phối và sổ cái tài chính.</p>
+                </button>
+                <button class="ladder-card" type="button" onclick="goToSlide(6)">
+                  <div class="ladder-step-num"><span>Định hướng 4</span><span>Slide 07 &rarr;</span></div>
+                  <h4>Hệ sinh thái Toàn trình</h4>
+                  <p>4 tầng kết nối xuyên suốt từ khách hàng, đối tác, hiện trường đến kênh ngoài.</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SLIDE 2: HIỆN TRẠNG & 4 NÚT THẮT                        -->
+        <!-- ======================================================= -->
+        <section class="slide" data-slide="1">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-alert">Đánh giá hiện trạng</div>
+            <h2 class="slide-title">Hiện trạng &amp; 4 Nút thắt cần Tối ưu</h2>
+            <p class="slide-lead">Quy trình hiện tại đang đứt gãy giữa mặt tiền hiển thị và khâu xử lý phía sau. Bấm vào từng nút thắt để xem hậu quả thực tế và hướng tối ưu:</p>
+          </div>
+
+          <div class="flow-strip" aria-label="Quy trình thủ công hiện tại">
+            <div class="flow-node"><strong>1. Website tĩnh</strong><br /><span style="color:var(--text-sub);">Chỉ đăng thông tin tham khảo một chiều</span></div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-node"><strong>2. Khách nhắn hỏi</strong><br /><span style="color:var(--text-sub);">Rải rác qua Zalo, Facebook, Email</span></div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-node warn"><strong>3. Chép tay bảng tính</strong><br /><span style="color:var(--text-sub);">Nhân viên tự nhập đơn &amp; dò lịch</span></div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-node warn"><strong>4. Hỏi từng NCC</strong><br /><span style="color:var(--text-sub);">Nhắn tin rời rạc chờ xác nhận</span></div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-node warn"><strong>5. Cộng tay cuối tháng</strong><br /><span style="color:var(--text-sub);">Dò công nợ &amp; tính lãi lỗ thủ công</span></div>
+          </div>
+
+          <div class="pain-layout">
+            <div class="pain-list" id="painList"></div>
+            <div class="pain-detail" id="painDetailBox"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SLIDE 3: BƯỚC TỐI ƯU 1 — CSKH TỰ ĐỘNG                   -->
+        <!-- ======================================================= -->
+        <section class="slide" data-slide="2">
+          <div class="slide-header">
+            <div class="eyebrow">Bước Tối ưu 1 — Dễ triển khai &amp; Thấy ngay hiệu quả</div>
+            <h2 class="slide-title">Tự động hóa Chăm sóc Khách hàng (Zalo ZNS)</h2>
+            <p class="slide-lead">Chuẩn hóa 4 mốc giao tiếp tự động xuyên suốt hành trình để giảm tải tin nhắn lặp lại cho nhân viên và nâng cao tỷ lệ khách quay lại. Bấm chọn từng mốc để xem mô phỏng trực tiếp:</p>
+          </div>
+
+          <div class="cskh-layout">
+            <div class="milestone-list" id="cskhMilestones"></div>
+
+            <div>
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <div class="phone-topbar">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <div style="width:30px; height:30px; border-radius:50%; background:#FFFFFF; color:var(--brand); font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center;">AN</div>
+                      <div>
+                        <div style="font-size:13px; font-weight:700; line-height:1.2;">An Nam Booking</div>
+                        <div style="font-size:11px; opacity:0.86;" id="phoneChannelLabel">Zalo ZNS Tự động</div>
+                      </div>
+                    </div>
+                    <span style="font-size:11px; background:rgba(255,255,255,0.18); padding:3px 9px; border-radius:999px;">Tự động</span>
+                  </div>
+                  <div class="phone-body" id="phoneBody"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SLIDE 4: BƯỚC TỐI ƯU 2 — THU THẬP THÔNG TIN             -->
+        <!-- ======================================================= -->
+        <section class="slide" data-slide="3">
+          <div class="slide-header">
+            <div class="eyebrow">Bước Tối ưu 2 — Triệt tiêu khâu gõ tay &amp; nhắn hỏi lặp lại</div>
+            <h2 class="slide-title">Tự động hóa Thu thập Thông tin (Khách hàng &amp; Nhà cung cấp)</h2>
+            <p class="slide-lead">Chọn từng tình huống thực tế bên dưới để so sánh trực tiếp giữa cách làm thủ công hiện tại và quy trình tối ưu trên hệ thống mới:</p>
+          </div>
+
+          <div class="pill-tabs" id="collectTabs">
+            <button class="pill-tab active" type="button" data-tab="customer">1. Nhu cầu từ Khách hàng</button>
+            <button class="pill-tab" type="button" data-tab="supplier">2. Xác nhận từ Nhà cung cấp</button>
+            <button class="pill-tab" type="button" data-tab="partner">3. Đơn từ Đối tác / Kênh ngoài</button>
+            <button class="pill-tab" type="button" data-tab="expense">4. Chi phí phát sinh hiện trường</button>
+          </div>
+
+          <div id="collectContent"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SLIDE 5: TRỌNG TÂM — 5 PHÂN HỆ TRUNG TÂM                -->
+        <!-- ======================================================= -->
+        <section class="slide" data-slide="4">
+          <div class="core-header-row">
+            <div>
+              <div class="eyebrow eyebrow-amber" style="margin-bottom:6px;">Trọng tâm Hệ thống</div>
+              <h2 class="slide-title">Cấu trúc 5 Phân hệ của Hệ thống Quản trị Trung tâm</h2>
+            </div>
+            <div class="pill-tabs" id="coreModeTabs">
+              <button class="pill-tab active" type="button" data-mode="structure">Kiến trúc 5 Phân hệ Cốt lõi</button>
+              <button class="pill-tab" type="button" data-mode="trace">Truy vết 1 Đơn hàng qua cả 5 Phân hệ</button>
+            </div>
+          </div>
+
+          <!-- CHẾ ĐỘ 1: KIẾN TRÚC 5 PHÂN HỆ -->
+          <div id="coreModeStructure">
+            <div class="core-arch-grid">
+              <div class="arch-side-col">
+                <div class="arch-col-title">Nguồn dữ liệu đầu vào</div>
+                <div class="io-chip" data-io="customer">Khách hàng (Web / Zalo / Email) <span>&rarr;</span></div>
+                <div class="io-chip" data-io="agent">Đại lý / Khách sạn đối tác <span>&rarr;</span></div>
+                <div class="io-chip" data-io="supplier">Nhà cung cấp dịch vụ <span>&rarr;</span></div>
+                <div class="io-chip" data-io="staff">Nhân sự Sale / Điều hành / HDV <span>&rarr;</span></div>
+              </div>
+
+              <div class="core-hub-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
+                  <span style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--brand);">5 Phân hệ lõi (Bấm từng phân hệ để xem chi tiết)</span>
+                  <span style="font-size:11px; color:var(--brand); font-weight:600;">1 Nguồn dữ liệu gốc</span>
+                </div>
+                <div id="subsysList" style="display:flex; flex-direction:column; gap:7px;"></div>
+              </div>
+
+              <div class="arch-side-col">
+                <div class="arch-col-title">Kết quả đầu ra</div>
+                <div class="io-chip" data-out="booking">Đơn chốt &amp; Vé QR tức thời</div>
+                <div class="io-chip" data-out="quote">Báo giá &amp; Lịch trình chuẩn</div>
+                <div class="io-chip" data-out="dispatch">Phiếu đặt NCC &amp; Danh sách đoàn</div>
+                <div class="io-chip" data-out="finance">Lãi gộp từng chuyến &amp; Công nợ tháng</div>
+              </div>
+            </div>
+
+            <div class="core-detail-grid" id="subsysDetailGrid"></div>
+          </div>
+
+          <!-- CHẾ ĐỘ 2: TRUY VẾT 1 ĐƠN HÀNG -->
+          <div id="coreModeTrace" style="display:none;">
+            <div class="trace-picker" id="traceCasePicker"></div>
+            <div class="trace-steps-bar" id="traceStepsBar"></div>
+            <div class="trace-record-card" id="traceRecordCard"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SLIDE 6: 4 ỨNG DỤNG MẶT TIỀN                            -->
+        <!-- ======================================================= -->
+        <section class="slide" data-slide="5">
+          <div class="slide-header">
+            <div class="eyebrow">Đúng công cụ cho đúng người</div>
+            <h2 class="slide-title">Hệ sinh thái 4 Ứng dụng Mặt tiền</h2>
+            <p class="slide-lead">Thay vì dồn mọi thứ vào một màn hình rối rắm, hệ thống trung tâm kết nối ra 4 ứng dụng chuyên biệt cho 4 nhóm người dùng. Bấm từng thẻ để xem chức năng và điểm tối ưu:</p>
+          </div>
+
+          <div class="apps-grid" id="appsGrid"></div>
+          <div class="app-detail-panel" id="appDetailPanel"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SLIDE 7: BỨC TRANH TOÀN TRÌNH 4 TẦNG                    -->
+        <!-- ======================================================= -->
+        <section class="slide" data-slide="6">
+          <div class="slide-header" style="margin-bottom:10px;">
+            <div class="eyebrow">Bức tranh Toàn trình</div>
+            <h2 class="slide-title">Hệ sinh thái Vận hành 4 Tầng Kết nối</h2>
+          </div>
+
+          <div class="pill-tabs" id="ecoFilters">
+            <button class="pill-tab active" type="button" data-story="all">Toàn cảnh hệ sinh thái</button>
+            <button class="pill-tab" type="button" data-story="sales">1. Bán hàng &amp; Marketing tự động</button>
+            <button class="pill-tab" type="button" data-story="ops">2. Điều phối, Đối tác &amp; Hiện trường</button>
+            <button class="pill-tab" type="button" data-story="finance">3. CSKH &amp; Tài chính</button>
+          </div>
+
+          <div class="story-summary" id="ecoStorySummary"></div>
+
+          <div class="eco-layout">
+            <div class="eco-layers" id="ecoLayersMount"></div>
+            <div class="eco-inspector" id="ecoInspector"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SLIDE 8: THAM KHẢO THỊ TRƯỜNG & SO SÁNH                 -->
+        <!-- ======================================================= -->
+        <section class="slide" data-slide="7">
+          <div class="slide-header" style="margin-bottom:10px;">
+            <div class="eyebrow eyebrow-amber">Đối chiếu giải pháp</div>
+            <h2 class="slide-title">Tham khảo Thị trường &amp; So sánh Giải pháp</h2>
+            <p class="slide-lead">Các phần mềm quốc tế mạnh về phân phối nhưng thiếu tích hợp đặc thù tại Việt Nam (Zalo ZNS, VietQR); phần mềm trong nước lại thường thiếu mô hình Workshop theo khung giờ và tự động hóa AI.</p>
+          </div>
+
+          <div class="pill-tabs" id="benchFilters">
+            <button class="pill-tab active" type="button" data-region="all">Tất cả (6 nền tảng + Đề xuất)</button>
+            <button class="pill-tab" type="button" data-region="global">Nền tảng Quốc tế</button>
+            <button class="pill-tab" type="button" data-region="vn">Nền tảng Việt Nam</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">Nền tảng</th>
+                  <th style="width:17%;">Tour &amp; Workshop đồng thời</th>
+                  <th style="width:16%;">Cổng Đối tác 2 chiều</th>
+                  <th style="width:16%;">Zalo ZNS &amp; VietQR</th>
+                  <th style="width:17%;">Tự động hóa AI (Email/Social/Hóa đơn)</th>
+                  <th style="width:16%;">Tùy biến vận hành tại VN</th>
+                </tr>
+              </thead>
+              <tbody id="benchBody"></tbody>
+            </table>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="lesson-card">
+              <strong style="color:#8F5E0E; display:block; margin-bottom:3px;">Bài học quốc tế 1 — Cổng đặt hộ cho lễ tân khách sạn đối tác</strong>
+              Cấp màn hình đặt chỗ trực tiếp cho đối tác lưu trú giúp tăng mạnh lượng đơn đặt trực tiếp mà không tốn chi phí quảng cáo, hoa hồng được tính tự động và minh bạch.
+            </div>
+            <div class="lesson-card">
+              <strong style="color:#8F5E0E; display:block; margin-bottom:3px;">Bài học quốc tế 2 — Đồng bộ lịch trống đa kênh theo thời gian thực</strong>
+              Khi lịch chạy và nguồn lực được quản lý tập trung một chỗ rồi nối ra website và các sàn OTA, tình trạng bán lố chỗ (overbooking) và sai sót giờ chạy được xóa bỏ hoàn toàn.
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SLIDE 9: LỘ TRÌNH 3 GIAI ĐOẠN & 5 BỘ PHẬN               -->
+        <!-- ======================================================= -->
+        <section class="slide" data-slide="8">
+          <div class="slide-header" style="margin-bottom:12px;">
+            <div class="eyebrow">Triển khai cuốn chiếu — Không xáo trộn vận hành</div>
+            <h2 class="slide-title">Lộ trình Triển khai 3 Giai đoạn &amp; Giá trị Tối ưu từng Bộ phận</h2>
+          </div>
+
+          <div class="phase-cards" id="phaseCards"></div>
+          <div class="phase-detail-box" id="phaseDetailBox"></div>
+
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px;">
+              <span style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--brand);">So sánh Trước &amp; Sau theo từng Bộ phận:</span>
+              <div class="pill-tabs" id="deptTabs"></div>
+            </div>
+            <div class="dept-compare-box" id="deptCompareBox"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SLIDE 10: TỔNG KẾT & 3 BƯỚC KHỞI ĐỘNG NGAY              -->
+        <!-- ======================================================= -->
+        <section class="slide" data-slide="9">
+          <div class="slide-header" style="margin-bottom:14px;">
+            <div class="eyebrow eyebrow-amber">Tổng kết &amp; Hành động</div>
+            <h2 class="slide-title">3 Nguyên tắc Vàng &amp; 3 Bước Khởi động Ngay</h2>
+            <p class="slide-lead">Chuyển đổi hệ thống hiệu quả khi đi từng bước chắc chắn, giải quyết đúng việc lặp lại nhiều nhất trước để toàn đội ngũ thấy rõ lợi ích.</p>
+          </div>
+
+          <div class="principles-grid">
+            <div class="principle-card">
+              <span style="font-size:11.5px; font-weight:800; color:var(--brand);">NGUYÊN TẮC 01</span>
+              <h4 style="font-size:14.5px; font-weight:700;">Một nguồn dữ liệu gốc duy nhất</h4>
+              <p style="font-size:12.5px; color:var(--text-sub); line-height:1.55;">Gom toàn bộ lịch chạy, khách hàng, nhà cung cấp và đơn hàng về một lõi trung tâm — dứt điểm cảnh sao chép thủ công giữa Website, tin nhắn và bảng tính.</p>
+            </div>
+            <div class="principle-card" style="border-top-color:var(--amber);">
+              <span style="font-size:11.5px; font-weight:800; color:#8F5E0E;">NGUYÊN TẮC 02</span>
+              <h4 style="font-size:14.5px; font-weight:700;">Triển khai cuốn chiếu, giảm tải ngay</h4>
+              <p style="font-size:12.5px; color:var(--text-sub); line-height:1.55;">Ưu tiên tự động hóa các khâu lặp lại hàng ngày (gửi vé, nhắc lịch, chốt đơn, xác nhận nhà cung cấp) để nhân sự thấy nhẹ việc ngay từ giai đoạn đầu.</p>
+            </div>
+            <div class="principle-card">
+              <span style="font-size:11.5px; font-weight:800; color:var(--brand);">NGUYÊN TẮC 03</span>
+              <h4 style="font-size:14.5px; font-weight:700;">Kiến trúc mở &amp; đồng bộ dài hạn</h4>
+              <p style="font-size:12.5px; color:var(--text-sub); line-height:1.55;">Đáp ứng gọn gàng nhu cầu vận hành hiện tại, đồng thời sẵn sàng kết nối đa kênh và mở rộng thành nền tảng hoàn chỉnh khi tăng trưởng quy mô.</p>
+            </div>
+          </div>
+
+          <div class="checklist-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <span style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--brand);">3 Đầu việc chuẩn bị ngay (Bấm trực tiếp để đánh dấu khi họp)</span>
+              <span id="checklistProgress" style="font-size:12px; font-weight:700; color:#8F5E0E;">0 / 3 hoàn thành</span>
+            </div>
+            <div id="checklistMount" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:10px; border-top:1px solid var(--border);">
+            <span style="font-size:13px; color:var(--text-sub);">Trân trọng cảm ơn Ban Lãnh đạo &amp; Đội ngũ <strong style="color:var(--brand);">An Nam Booking</strong>.</span>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="nav-btn nav-btn-prev" onclick="toggleDrawer(true)">Mở Mục lục nhanh</button>
+              <button type="button" class="nav-btn nav-btn-next" onclick="goToSlide(0)">Xem lại từ đầu</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bottombar">
+    <button type="button" class="nav-btn nav-btn-prev" id="prevBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>Trước</span>
+    </button>
+
+    <div class="bottom-center">
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill" style="width:10%;"></div></div>
+      <div class="dots-track" id="dotsTrack" aria-label="Tiến độ các slide"></div>
+    </div>
+
+    <button type="button" class="nav-btn nav-btn-next" id="nextBtn">
+      <span>Tiếp theo</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </footer>
+
+  <!-- ================= DRAWER ================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer-panel" id="drawerPanel" aria-label="Mục lục 10 slide">
+    <div class="drawer-head">
+      <h3>Mục lục 10 Slide</h3>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" style="padding:6px 10px;">Đóng</button>
+    </div>
+    <div class="drawer-list" id="drawerList"></div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // NAVIGATION ENGINE
+    // =========================================================================
+    const SLIDES_META = [
+      { title: 'Trang bìa: Tổng quan Mục tiêu', sub: 'Lộ trình tối ưu & xây dựng hệ thống đồng bộ' },
+      { title: 'Hiện trạng & 4 Nút thắt cần Tối ưu', sub: 'Thực trạng thủ công & hướng giải quyết' },
+      { title: 'Bước Tối ưu 1: Tự động hóa CSKH', sub: '4 mốc Zalo ZNS & Phân luồng đánh giá 1–5 sao' },
+      { title: 'Bước Tối ưu 2: Thu thập Thông tin Tự động', sub: 'Khách hàng, Nhà cung cấp, Đối tác & Hiện trường' },
+      { title: 'Trọng tâm: 5 Phân hệ Hệ thống Trung tâm', sub: 'Kiến trúc lõi & Truy vết 1 đơn hàng thực tế' },
+      { title: 'Hệ sinh thái 4 Ứng dụng Mặt tiền', sub: 'Đúng công cụ cho đúng nhóm người dùng' },
+      { title: 'Bức tranh Toàn trình 4 Tầng Kết nối', sub: 'Lọc theo 4 kịch bản & xem vai trò từng khối' },
+      { title: 'Tham khảo Thị trường & So sánh Giải pháp', sub: 'Đối chiếu 6 nền tảng & Hệ thống Đề xuất' },
+      { title: 'Lộ trình 3 Giai đoạn & Giá trị 5 Bộ phận', sub: 'Triển khai cuốn chiếu & So sánh Trước–Sau' },
+      { title: 'Tổng kết & 3 Bước Khởi động Ngay', sub: '3 nguyên tắc vàng & Checklist hành động' }
+    ];
+
+    let currentSlide = 0;
+    const slideElements = Array.from(document.querySelectorAll('.slide'));
+    const viewport = document.getElementById('slideViewport');
+    const counterEl = document.getElementById('slideCounter');
+    const topbarStageTitle = document.getElementById('topbarStageTitle');
+    const progressFill = document.getElementById('progressFill');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsTrack = document.getElementById('dotsTrack');
+    const drawerList = document.getElementById('drawerList');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerPanel = document.getElementById('drawerPanel');
+
+    function buildNavigationUI() {
+      dotsTrack.innerHTML = SLIDES_META.map((m, idx) => `
+        <button type="button" class="dot-btn ${idx === 0 ? 'active' : ''}" data-idx="${idx}" aria-label="Slide ${idx + 1}: ${m.title}">
+          <span class="dot-tooltip">${String(idx + 1).padStart(2, '0')}. ${m.title}</span>
+        </button>
+      `).join('');
+
+      drawerList.innerHTML = SLIDES_META.map((m, idx) => `
+        <button type="button" class="drawer-item ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+          <span class="drawer-num">${String(idx + 1).padStart(2, '0')}</span>
+          <div>
+            <div class="drawer-item-title">${m.title}</div>
+            <div class="drawer-item-sub">${m.sub}</div>
+          </div>
+        </button>
+      `).join('');
+
+      dotsTrack.querySelectorAll('.dot-btn').forEach(btn => {
+        btn.addEventListener('click', () => goToSlide(Number(btn.dataset.idx)));
+      });
+      drawerList.querySelectorAll('.drawer-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          goToSlide(Number(btn.dataset.idx));
+          toggleDrawer(false);
+        });
+      });
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slideElements.length) return;
+      stopTraceAutoPlay();
+      currentSlide = index;
+      slideElements.forEach((el, i) => el.classList.toggle('active', i === currentSlide));
+      counterEl.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(slideElements.length).padStart(2, '0')}`;
+      topbarStageTitle.textContent = SLIDES_META[currentSlide].title;
+      progressFill.style.width = `${((currentSlide + 1) / slideElements.length) * 100}%`;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slideElements.length - 1;
+
+      dotsTrack.querySelectorAll('.dot-btn').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      drawerList.querySelectorAll('.drawer-item').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      viewport.scrollTop = 0;
+    }
+
+    function toggleDrawer(open) {
+      drawerBackdrop.classList.toggle('open', open);
+      drawerPanel.classList.toggle('open', open);
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+    document.getElementById('openDrawerBtn').addEventListener('click', () => toggleDrawer(true));
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => toggleDrawer(false));
+    drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fullscreenLabel = document.getElementById('fullscreenLabel');
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+    document.addEventListener('fullscreenchange', () => {
+      fullscreenLabel.textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { toggleDrawer(false); return; }
+      if (drawerPanel.classList.contains('open')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); goToSlide(currentSlide + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goToSlide(currentSlide - 1); }
+    });
+
+    let touchStartX = 0, touchStartY = 0;
+    const touchStage = document.getElementById('touchStage');
+    touchStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    touchStage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) goToSlide(currentSlide + 1);
+        else goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // SLIDE 2: 4 NÚT THẮT CẦN TỐI ƯU
+    // =========================================================================
+    const PAIN_POINTS = [
+      {
+        num: '01',
+        title: 'Website một chiều, chưa tự chốt đơn',
+        short: 'Khách không xem được lịch trống thật, nhân viên phải trả lời lặp lại.',
+        consequence: 'Khách truy cập ngoài giờ hành chính không thể tự chọn ngày/ca Workshop và thanh toán ngay, dẫn đến rơi rớt đơn hàng; đội ngũ kinh doanh mất nhiều thời gian trả lời các câu hỏi giống nhau về giá và lịch trống.',
+        solution: 'Nâng cấp website thành Cổng Đặt chỗ Trực tuyến kết nối thẳng kho lịch thật: khách tự chọn Tour hoặc khung giờ Workshop, thanh toán VietQR/Thẻ và nhận vé mã QR tự động 24/7.'
+      },
+      {
+        num: '02',
+        title: 'Dữ liệu khách hàng & đối tác rời rạc',
+        short: 'Nằm rải rác ở nhiều hộp thư, tin nhắn cá nhân và bảng tính riêng lẻ.',
+        consequence: 'Khi nhân sự nghỉ hoặc bàn giao việc, người khác không nắm được khách đã trao đổi đến đâu, yêu cầu ăn uống đặc biệt hay mức giá đã thỏa thuận với nhà cung cấp — dễ gây sót thông tin.',
+        solution: 'Gom toàn bộ yêu cầu về một Hồ sơ khách hàng hợp nhất theo số điện thoại và một kho hợp đồng đối tác tập trung, giúp mọi bộ phận nhìn chung một dữ liệu gốc.'
+      },
+      {
+        num: '03',
+        title: 'Khó quản lý đồng thời Tour và Workshop',
+        short: 'Tour chạy theo ngày khởi hành, Workshop chạy theo khung giờ và nguồn lực dùng chung.',
+        consequence: 'Dễ xảy ra tình trạng xếp trùng lịch hướng dẫn viên, nghệ nhân đứng lớp, phòng xưởng hoặc xe đưa đón giữa một lịch Tour và một ca Workshop diễn ra cùng thời điểm.',
+        solution: 'Xây dựng phân hệ Quản lý Lịch chạy & Phân bổ Nguồn lực thống nhất: khi một nhân sự hoặc phòng/xe đã được gán vào ca Workshop hay lịch Tour, hệ thống tự khóa để chặn trùng lịch.'
+      },
+      {
+        num: '04',
+        title: 'Đối soát công nợ & chăm sóc sau bán thủ công',
+        short: 'Cộng tay công nợ cuối tháng, chăm sóc khách phụ thuộc trí nhớ từng người.',
+        consequence: 'Kế toán mất nhiều ngày khớp chuyển khoản, chi phí phát sinh và hoa hồng đại lý; trong khi đó khách sau chuyến đi ít được hỏi thăm đúng lúc nên bỏ lỡ đánh giá tốt và cơ hội mua chéo.',
+        solution: 'Tự động hóa chuỗi tin nhắn Zalo ZNS (gửi vé, nhắc lịch, khảo sát 1–5 sao) và ghi nhận mọi khoản thu–chi–hoa hồng vào Sổ cái chung để chốt lãi gộp và công nợ minh bạch.'
+      }
+    ];
+
+    let activePain = 0;
+    function renderPainSection() {
+      const list = document.getElementById('painList');
+      const box = document.getElementById('painDetailBox');
+
+      list.innerHTML = PAIN_POINTS.map((p, i) => `
+        <button type="button" class="pain-card ${i === activePain ? 'active' : ''}" data-pain="${i}">
+          <span class="pain-num">${p.num}</span>
+          <div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--text-main); line-height:1.35;">${p.title}</div>
+            <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">${p.short}</div>
+          </div>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('.pain-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePain = Number(btn.dataset.pain);
+          renderPainSection();
+        });
+      });
+
+      const curr = PAIN_POINTS[activePain];
+      box.innerHTML = `
+        <div>
+          <span class="eyebrow eyebrow-alert" style="margin-bottom:7px;">Nút thắt ${curr.num} / 04</span>
+          <h3 style="font-size:17.5px; font-weight:800; color:var(--text-main); line-height:1.3;">${curr.title}</h3>
+        </div>
+        <div class="detail-block" style="border-left:3px solid var(--alert);">
+          <span class="detail-label" style="color:var(--alert);">Hậu quả thực tế</span>
+          <p style="font-size:13.5px; color:var(--text-main); line-height:1.58;">${curr.consequence}</p>
+        </div>
+        <div class="detail-block" style="border-left:3px solid var(--brand);">
+          <span class="detail-label" style="color:var(--brand);">Hướng tối ưu bằng hệ thống</span>
+          <p style="font-size:13.5px; color:var(--text-main); line-height:1.58;">${curr.solution}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SLIDE 3: BƯỚC TỐI ƯU 1 — CSKH TỰ ĐỘNG (4 MỐC + ĐIỆN THOẠI + CHỌN SAO)
+    // =========================================================================
+    let activeCskh = 0;
+    let activeStar = 5;
+
+    const CSKH_STEPS = [
+      {
+        title: '1. Ngay khi đặt xong -> Gửi vé QR & thông tin',
+        sub: 'Khách thanh toán thành công là nhận ngay vé điện tử mã QR và thông tin chi tiết qua Zalo ZNS.',
+        channel: 'Zalo ZNS — Xác nhận đặt chỗ',
+        renderPhone: () => `
+          <div class="zns-card">
+            <div class="zns-card-head">
+              <span>Xác nhận đặt dịch vụ thành công</span>
+              <span style="font-size:11px;">#AN-261205</span>
+            </div>
+            <div class="zns-card-body">
+              <p style="margin-bottom:7px;">Chào anh/chị <strong>Minh Anh</strong>, An Nam Booking xác nhận đơn dịch vụ của bạn:</p>
+              <div class="zns-kv"><span style="color:var(--text-sub);">Dịch vụ</span><strong>Workshop Gốm Thủ công</strong></div>
+              <div class="zns-kv"><span style="color:var(--text-sub);">Thời gian</span><strong style="color:var(--brand);">14:00 — Thứ 7, 05/12</strong></div>
+              <div class="zns-kv"><span style="color:var(--text-sub);">Số lượng</span><strong>02 khách (Đã thanh toán)</strong></div>
+              <div style="margin-top:9px; padding:10px; border-radius:9px; background:var(--bg-page); border:1px dashed var(--brand); text-align:center; font-size:12px;">
+                <strong style="color:var(--brand);">[ MÃ VÉ QR CHECK-IN: QR-88241 ]</strong><br />
+                <span style="color:var(--text-sub);">Đưa mã này cho nghệ nhân/HDV khi đến nơi</span>
+              </div>
+              <span class="zns-action-btn">Mở Vé &amp; Cổng Tự phục vụ</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '2. Trước giờ chạy 24h & 2h -> Nhắc lịch & bản đồ',
+        sub: 'Tự động nhắc giờ tập trung, gửi bản đồ điểm hẹn, lưu ý trang phục để giảm tỷ lệ đến trễ hoặc quên lịch.',
+        channel: 'Zalo ZNS — Nhắc lịch tự động',
+        renderPhone: () => `
+          <div class="zns-card">
+            <div class="zns-card-head" style="background:var(--amber-soft); color:#8F5E0E; border-bottom-color:#EFE0BC;">
+              <span>Nhắc lịch trải nghiệm sắp diễn ra</span>
+              <span style="font-size:11px;">Trước 24h</span>
+            </div>
+            <div class="zns-card-body">
+              <p style="margin-bottom:7px;">Chào <strong>Minh Anh</strong>, buổi <strong>Workshop Gốm Thủ công</strong> của bạn sẽ diễn ra vào ngày mai:</p>
+              <div class="zns-kv"><span style="color:var(--text-sub);">Giờ đón tiếp</span><strong>13:45 (Bắt đầu đúng 14:00)</strong></div>
+              <div class="zns-kv"><span style="color:var(--text-sub);">Địa điểm</span><strong>Xưởng Gốm An Nam (Có bản đồ)</strong></div>
+              <div class="zns-kv"><span style="color:var(--text-sub);">Liên hệ tại điểm</span><strong>Nghệ nhân Tuấn — 0912.xxx.889</strong></div>
+              <div style="margin-top:8px; font-size:12px; color:var(--text-sub); background:var(--brand-soft); padding:8px 10px; border-radius:8px;">
+                Lưu ý: Mặc trang phục thoải mái. Trước giờ chạy 2 tiếng hệ thống sẽ gửi thêm 1 tin nhắc ngắn.
+              </div>
+              <span class="zns-action-btn">Mở bản đồ chỉ đường</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '3. Sau dịch vụ -> Khảo sát 1 chạm & Phân luồng đánh giá',
+        sub: 'Tự động lọc phản hồi: 1–3 sao giữ nội bộ xử lý trong 2 giờ; 4–5 sao mời đánh giá công khai & tặng ưu đãi.',
+        channel: 'Khảo sát 1 chạm thông minh',
+        renderPhone: () => {
+          const isGood = activeStar >= 4;
+          const outcomeHtml = isGood
+            ? `<div style="padding:11px 12px; border-radius:10px; background:var(--brand-soft); border:1px solid rgba(15,92,77,0.28); font-size:12px; line-height:1.5;">
+                <strong style="color:var(--brand); display:block; margin-bottom:3px;">Khách chọn ${activeStar}&#9733; &rarr; Đẩy đánh giá công khai &amp; Gửi ưu đãi</strong>
+                Hệ thống tự mời khách để lại đánh giá trên <strong>Google Maps / Tripadvisor</strong> và gửi ngay mã ưu đãi <strong>giảm 15%</strong> cho lần đặt dịch vụ tiếp theo.
+              </div>`
+            : `<div style="padding:11px 12px; border-radius:10px; background:var(--alert-soft); border:1px solid rgba(192,72,62,0.32); font-size:12px; line-height:1.5;">
+                <strong style="color:var(--alert); display:block; margin-bottom:3px;">Khách chọn ${activeStar}&#9733; &rarr; Giữ nội bộ &amp; Tạo phiếu CSKH khẩn</strong>
+                <strong>Không đẩy ra trang công khai.</strong> Hệ thống tự tạo phiếu xử lý sự cố gửi Quản lý CSKH để gọi điện xin lỗi và giải quyết trong vòng <strong>2 giờ</strong>.
+              </div>`;
+          return `
+            <div class="zns-card">
+              <div class="zns-card-head">
+                <span>Cảm ơn bạn đã trải nghiệm!</span>
+                <span style="font-size:11px;">1 chạm</span>
+              </div>
+              <div class="zns-card-body">
+                <p>Bạn đánh giá buổi <strong>Workshop Gốm Thủ công</strong> hôm nay mấy sao? (Bấm chọn số sao để thử cơ chế phân luồng):</p>
+                <div class="star-row">
+                  ${[1, 2, 3, 4, 5].map(n => `
+                    <button type="button" class="star-btn ${n <= 3 ? 'bad' : 'good'} ${activeStar === n ? 'active' : ''}" onclick="setStarRating(${n})">${n}&#9733;</button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            ${outcomeHtml}
+          `;
+        }
+      },
+      {
+        title: '4. Chăm sóc lại -> Gợi ý dịch vụ phù hợp (Bán chéo)',
+        sub: 'Khách đặt Workshop được gợi ý Tour khám phá liên quan (và ngược lại) đúng thời điểm kèm mã ưu đãi riêng.',
+        channel: 'Zalo OA / Email — Chăm sóc bán chéo',
+        renderPhone: () => `
+          <div class="zns-card">
+            <div class="zns-card-head" style="background:var(--brand-soft); color:var(--brand);">
+              <span>Gợi ý trải nghiệm dành riêng cho bạn</span>
+              <span style="font-size:11px;">Ưu đãi 15%</span>
+            </div>
+            <div class="zns-card-body">
+              <p style="margin-bottom:7px;">Chào <strong>Minh Anh</strong>, vì bạn vừa yêu thích <strong>Workshop Gốm</strong>, An Nam Booking gợi ý thêm hành trình cuối tuần này:</p>
+              <div class="zns-kv"><span style="color:var(--text-sub);">Gợi ý Tour</span><strong>Tour Làng nghề &amp; Ẩm thực (1 ngày)</strong></div>
+              <div class="zns-kv"><span style="color:var(--text-sub);">Lịch gần nhất</span><strong>Chủ nhật tuần này (Còn chỗ)</strong></div>
+              <div class="zns-kv"><span style="color:var(--text-sub);">Mã ưu đãi riêng</span><strong style="color:#8F5E0E;">QUAYLAI15 (Áp dụng ngay)</strong></div>
+              <span class="zns-action-btn">Xem lịch trống &amp; Đặt ngay</span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function setStarRating(n) { activeStar = n; renderCskhSection(); }
+
+    function renderCskhSection() {
+      const list = document.getElementById('cskhMilestones');
+      const phoneBody = document.getElementById('phoneBody');
+      const channelLabel = document.getElementById('phoneChannelLabel');
+
+      list.innerHTML = CSKH_STEPS.map((s, i) => `
+        <button type="button" class="milestone-btn ${i === activeCskh ? 'active' : ''}" data-cskh="${i}">
+          <span class="milestone-step">${i + 1}</span>
+          <div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--text-main);">${s.title}</div>
+            <div style="font-size:12px; color:var(--text-sub); margin-top:3px; line-height:1.48;">${s.sub}</div>
+          </div>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('.milestone-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCskh = Number(btn.dataset.cskh);
+          renderCskhSection();
+        });
+      });
+
+      channelLabel.textContent = CSKH_STEPS[activeCskh].channel;
+      phoneBody.innerHTML = CSKH_STEPS[activeCskh].renderPhone();
+    }
+
+    // =========================================================================
+    // SLIDE 4: BƯỚC TỐI ƯU 2 — THU THẬP THÔNG TIN (4 TÌNH HUỐNG)
+    // =========================================================================
+    const COLLECT_DATA = {
+      customer: {
+        oldSteps: [
+          ['Đọc tin nhắn & email dài rồi chép tay', 'Nhân viên phải đọc từng dòng yêu cầu từ Zalo, Facebook, Email rồi gõ lại vào bảng tính.'],
+          ['Hỏi đi hỏi lại thông tin cơ bản', 'Mất nhiều lượt nhắn tin hỏi ngày đi, số lượng khách và lưu ý ăn uống/dị ứng.'],
+          ['Trùng lặp hồ sơ khách hàng', 'Cùng một khách đặt trên web rồi nhắn Zalo dễ bị tạo thành 2 dòng rời rạc, mất lịch sử mua hàng.']
+        ],
+        newSteps: [
+          ['AI tự đọc Email & Tin nhắn hỏi dịch vụ', 'Tự động bóc tách ngày dự kiến, số khách, dịch vụ quan tâm và yêu cầu ăn uống đặc biệt.'],
+          ['Hợp nhất hồ sơ khách hàng theo số điện thoại', 'Tự nhận diện khách cũ hay khách mới theo SĐT chuẩn, gom toàn bộ lịch sử về 1 hồ sơ duy nhất.'],
+          ['Sẵn sàng lên báo giá ngay trên hệ thống', 'Nhân viên kinh doanh mở hồ sơ đã có sẵn dữ liệu để chọn lịch trình và gửi báo giá trong vài phút.']
+        ],
+        result: 'Xóa bỏ hoàn toàn khâu chép tay yêu cầu khách hàng, rút ngắn thời gian phản hồi và không bị trùng lặp dữ liệu.'
+      },
+      supplier: {
+        oldSteps: [
+          ['Nhắn Zalo hoặc gọi từng nhà cung cấp', 'Điều hành phải tự nhắn chi tiết ngày giờ, số khách, yêu cầu riêng cho từng nhà xe, xưởng workshop, nhà hàng.'],
+          ['Khó theo dõi ai đã nhận, ai chưa trả lời', 'Tin nhắn trôi trong nhiều nhóm chat khiến điều hành dễ quên kiểm tra lại trước giờ chạy.'],
+          ['Tự chép mã xác nhận về sổ theo dõi', 'Phải tự cập nhật trạng thái thủ công, dễ nhầm lẫn khi có thay đổi số lượng khách.']
+        ],
+        newSteps: [
+          ['Hệ thống tự phát phiếu đặt dịch vụ', 'Ngay khi đơn xác nhận, hệ thống tự gửi phiếu đặt kèm đường link xác nhận 1 chạm cho nhà cung cấp.'],
+          ['Nhà cung cấp bấm Đồng ý / Báo hết trên điện thoại', 'Không cần đăng nhập phức tạp; chỉ cần 1 chạm là trạng thái tự cập nhật ngay về màn hình điều hành.'],
+          ['Quá 4 giờ không phản hồi tự báo đỏ', 'Hệ thống tự động cảnh báo điều hành gọi xử lý sớm, không để sát giờ chạy mới phát hiện thiếu dịch vụ.']
+        ],
+        result: 'Kiểm soát 100% trạng thái xác nhận từ nhà cung cấp theo thời gian thực, giảm tối đa sai sót điều phối.'
+      },
+      partner: {
+        oldSteps: [
+          ['Nhận email voucher hoặc tin nhắn từ đại lý', 'Đơn từ các đại lý, khách sạn đối tác hoặc sàn bán hàng gửi về dưới nhiều định dạng khác nhau.'],
+          ['Nhân viên ngồi gõ tay lại từng đơn vào lịch', 'Tốn nhiều thời gian nhập lại tên khách, ngày đi, mã đặt chỗ và dễ gõ nhầm khung giờ.'],
+          ['Chậm trừ chỗ trên các kênh khác', 'Khoảng trễ khi nhập tay dễ dẫn đến tình trạng nhận thêm khách khi lịch thực tế đã đầy.']
+        ],
+        newSteps: [
+          ['Tiếp nhận tự động qua Cổng kết nối hoặc AI đọc email', 'Đơn từ cổng đối tác đổ thẳng vào hệ thống; email xác nhận từ kênh ngoài được AI tự đọc và bóc tách.'],
+          ['Tự tạo đơn & giữ chỗ ngay lập tức', 'Thông tin khách, khung giờ và mã đối tác giới thiệu được ghi nhận tự động vào lõi trung tâm.'],
+          ['Tự động gắn tỷ lệ hoa hồng theo hợp đồng', 'Không cần dò tay xem đơn này của đại lý nào hay mức chiết khấu bao nhiêu.']
+        ],
+        result: 'Triệt tiêu khâu nhập lại đơn từ đối tác và các kênh ngoài, đảm bảo số chỗ trống luôn chính xác.'
+      },
+      expense: {
+        oldSteps: [
+          ['Giữ hóa đơn giấy đến cuối tuần hoặc cuối tháng', 'Hướng dẫn viên và nhân sự hiện trường gom hóa đơn vé cổng, nước uống, vật liệu bổ sung nộp sau.'],
+          ['Dễ thất lạc hóa đơn & quên chi tiết chuyến', 'Kế toán phải hỏi lại từng khoản chi thuộc tour hay buổi workshop nào để phân bổ.'],
+          ['Chậm biết lãi lỗ thực tế của chuyến đi', 'Phải chờ tổng hợp xong toàn bộ hóa đơn giấy mới tính được biên lợi nhuận.']
+        ],
+        newSteps: [
+          ['Chụp ảnh hóa đơn ngay trên ứng dụng hiện trường', 'Ngay khi phát sinh chi phí, HDV/nghệ nhân chụp ảnh hóa đơn gắn trực tiếp vào đúng chuyến đang chạy.'],
+          ['AI tự đọc số tiền & chuyển kế toán duyệt', 'Hệ thống tự nhận diện số tiền, nội dung chi và đẩy phiếu duyệt thẳng về bộ phận kế toán.'],
+          ['Tự cộng vào sổ chi phí của đúng chuyến đi', 'Sau khi duyệt, khoản chi tự động trừ vào doanh thu để cập nhật lãi gộp thực tế ngay lập tức.']
+        ],
+        result: 'Minh bạch 100% chi phí phát sinh hiện trường, không thất lạc chứng từ và chốt lãi lỗ nhanh chóng.'
+      }
+    };
+
+    let activeCollectTab = 'customer';
+    function renderCollectSection() {
+      const data = COLLECT_DATA[activeCollectTab];
+      document.getElementById('collectTabs').querySelectorAll('.pill-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === activeCollectTab);
+      });
+
+      document.getElementById('collectContent').innerHTML = `
+        <div class="compare-grid">
+          <div class="compare-col compare-old">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <h3 style="font-size:14.5px; font-weight:700; color:var(--alert);">Quy trình Thủ công (Hiện tại)</h3>
+              <span style="font-size:11px; font-weight:700; color:var(--alert); background:var(--alert-soft); padding:4px 9px; border-radius:999px;">Dễ sót &amp; chậm</span>
+            </div>
+            ${data.oldSteps.map((st, idx) => `
+              <div class="step-row">
+                <span class="step-badge old">${idx + 1}</span>
+                <div>
+                  <div style="font-size:13px; font-weight:700; color:var(--text-main); margin-bottom:2px;">${st[0]}</div>
+                  <div style="font-size:12.5px; color:var(--text-sub); line-height:1.48;">${st[1]}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="compare-col compare-new">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <h3 style="font-size:14.5px; font-weight:700; color:var(--brand);">Quy trình Hệ thống Tối ưu (Mới)</h3>
+              <span style="font-size:11px; font-weight:700; color:var(--brand); background:var(--brand-soft); padding:4px 9px; border-radius:999px;">Tự động &amp; đồng bộ</span>
+            </div>
+            ${data.newSteps.map((st, idx) => `
+              <div class="step-row">
+                <span class="step-badge new">${idx + 1}</span>
+                <div>
+                  <div style="font-size:13px; font-weight:700; color:var(--text-main); margin-bottom:2px;">${st[0]}</div>
+                  <div style="font-size:12.5px; color:var(--text-sub); line-height:1.48;">${st[1]}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="result-strip">
+          <strong style="color:#8F5E0E;">Giá trị tối ưu:</strong> ${data.result}
+        </div>
+      `;
+    }
+
+    document.getElementById('collectTabs').querySelectorAll('.pill-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCollectTab = btn.dataset.tab;
+        renderCollectSection();
+      });
+    });
+
+    // =========================================================================
+    // SLIDE 5: TRỌNG TÂM — 5 PHÂN HỆ + TRUY VẾT ĐƠN TOUR & WORKSHOP
+    // =========================================================================
+    const SUBSYSTEMS = [
+      {
+        num: '1',
+        name: 'Quản lý Sản phẩm & Bảng giá Hợp đồng',
+        short: 'Tour, Workshop, dịch vụ kèm, giá vốn NCC, giá theo mùa & chiết khấu đại lý.',
+        inputs: ['customer', 'supplier', 'staff'],
+        outputs: ['booking', 'quote'],
+        manages: 'Danh mục thống nhất toàn bộ Tour, Workshop và dịch vụ cộng thêm; bảng giá vốn hợp đồng với từng nhà cung cấp; quy tắc giá cuối tuần/mùa cao điểm và mức chiết khấu cho từng nhóm đại lý.',
+        replaces: 'Thay thế hàng loạt file bảng giá rời rạc và việc nhân viên phải tự nhớ phụ thu, giá theo nhóm khách hay mức hoa hồng từng đối tác.',
+        connects: 'Cấp dữ liệu giá chuẩn trực tiếp cho Phân hệ 3 (Báo giá nhanh), Website đặt chỗ và Phân hệ 5 (Tính giá vốn & hoa hồng tự động).'
+      },
+      {
+        num: '2',
+        name: 'Quản lý Lịch chạy & Phân bổ Nguồn lực',
+        short: 'Lịch khởi hành Tour, khung giờ Workshop & gán HDV/nghệ nhân/phòng/xe chống trùng.',
+        inputs: ['customer', 'agent', 'staff'],
+        outputs: ['booking', 'dispatch'],
+        manages: 'Lịch khởi hành theo ngày của Tour, lịch khung giờ (ca) của Workshop, sức chứa từng lịch chạy và lịch phân bổ nguồn lực dùng chung (HDV, nghệ nhân, phòng xưởng, xe, bộ dụng cụ).',
+        replaces: 'Thay thế việc ghi lịch trên sổ tay hoặc nhiều bảng tính tách rời dẫn đến trùng nghệ nhân, trùng xe hoặc nhận vượt quá số chỗ thực tế.',
+        connects: 'Đồng bộ lịch trống ra Website/Cổng đối tác/OTA và khóa nguồn lực ngay khi Phân hệ 3 hoặc 4 xác nhận lịch chạy.'
+      },
+      {
+        num: '3',
+        name: 'Quản lý Khách hàng (CRM) & Báo giá Nhanh',
+        short: 'Hồ sơ khách 360°, lịch sử tương tác, kéo-thả lịch trình & tự lấy giá vốn báo giá.',
+        inputs: ['customer', 'agent', 'staff'],
+        outputs: ['booking', 'quote'],
+        manages: 'Hồ sơ khách hàng hợp nhất theo số điện thoại (lịch sử đặt, sở thích, ghi chú dị ứng/ăn uống), lịch sử tương tác đa kênh và công cụ kéo-thả tạo lịch trình, báo giá nhanh.',
+        replaces: 'Thay thế việc lưu thông tin khách rải rác trên Zalo/Email cá nhân và tự gõ báo giá mất thời gian trên file văn bản.',
+        connects: 'Lấy giá vốn từ Phân hệ 1; khi khách chốt cọc, toàn bộ đơn hàng tự động chuyển sang Phân hệ 4 (Điều phối) mà không cần nhập lại.'
+      },
+      {
+        num: '4',
+        name: 'Điều phối Dịch vụ & Vận hành Hiện trường',
+        short: 'Phát lệnh đặt NCC tự động, theo dõi xác nhận, xuất Manifest & check-in QR.',
+        inputs: ['supplier', 'staff'],
+        outputs: ['dispatch'],
+        manages: 'Phiếu đặt dịch vụ gửi từng nhà cung cấp, trạng thái xác nhận 1 chạm, cảnh báo chậm phản hồi, danh sách đoàn (Manifest) cho HDV/nghệ nhân và dữ liệu check-in mã QR thực tế.',
+        replaces: 'Thay thế việc điều hành phải nhắn tay cho từng nhà cung cấp, in danh sách giấy và gọi điện hỏi từng điểm xem khách đã đến đủ chưa.',
+        connects: 'Nhận đơn đã chốt từ Phân hệ 3, khóa nguồn lực tại Phân hệ 2 và đẩy trạng thái hoàn thành sang Phân hệ 5 để chốt công nợ.'
+      },
+      {
+        num: '5',
+        name: 'Sổ cái Tài chính & Đối soát Công nợ Hai chiều',
+        short: 'Ghi nhận thực thu, giá vốn NCC, hoa hồng đại lý, chi phí phát sinh & lãi gộp.',
+        inputs: ['customer', 'agent', 'supplier', 'staff'],
+        outputs: ['finance'],
+        manages: 'Toàn bộ dòng tiền gắn chặt theo từng mã đơn: tiền thực thu của khách, giá vốn phải trả nhà cung cấp, hoa hồng cho đại lý giới thiệu và chi phí phát sinh hiện trường.',
+        replaces: 'Thay thế việc kế toán ngồi cộng tay bảng tính cuối tháng, đối soát chậm trễ và không nhìn thấy ngay lãi lỗ thực tế của từng chuyến.',
+        connects: 'Tự động nhận giao dịch thanh toán, chi phí đã duyệt từ Phân hệ 4 và xuất bảng đối soát công nợ tháng gửi Cổng Đối tác.'
+      }
+    ];
+
+    const TRACE_CASES = [
+      {
+        id: 'workshop',
+        badge: 'Mẫu A — Khách tự đặt trực tuyến',
+        title: 'Đơn khách tự đặt Workshop (Khung giờ cố định — 02 khách)',
+        code: 'AN-WS-1042',
+        steps: [
+          {
+            sys: 'Phân hệ 1: Sản phẩm & Bảng giá Hợp đồng',
+            short: 'Áp dụng giá Workshop',
+            summary: 'Hệ thống tra cứu đúng mức giá niêm yết cuối tuần của Workshop Gốm Thủ công và định mức chi phí nguyên liệu, thù lao nghệ nhân.',
+            records: [
+              ['Sản phẩm', 'Workshop Gốm Thủ công (Thời lượng: 120 phút)'],
+              ['Đơn giá áp dụng', '450.000đ / khách (02 khách = 900.000đ)'],
+              ['Định mức giá vốn NCC', '220.000đ / khách (Xưởng gốm + nguyên liệu)'],
+              ['Dịch vụ kèm', 'Tặng nước uống & nung sản phẩm mang về']
+            ],
+            note: 'Khách xem đúng giá thật ngay trên web, không cần hỏi lại nhân viên.'
+          },
+          {
+            sys: 'Phân hệ 2: Lịch chạy & Phân bổ Nguồn lực',
+            short: 'Khóa ca 14:00 & Nghệ nhân',
+            summary: 'Kiểm tra sức chứa ca 14:00 Thứ 7, giữ tạm 2 chỗ trong lúc khách thanh toán và xác nhận nghệ nhân + phòng xưởng không bị trùng lịch.',
+            records: [
+              ['Khung giờ chọn', 'Thứ 7, 05/12 — Ca 14:00 đến 16:00'],
+              ['Trạng thái chỗ', 'Giữ tạm 2 chỗ -> Chốt chính thức (12/16 chỗ)'],
+              ['Nguồn lực đã gán', 'Nghệ nhân Tuấn + Phòng xưởng A + 2 bàn xoay'],
+              ['Kiểm tra xung đột', 'An toàn — Không trùng với lịch Tour nào khác']
+            ],
+            note: 'Chặn tuyệt đối tình trạng nhận quá số bàn xoay hoặc trùng lịch nghệ nhân.'
+          },
+          {
+            sys: 'Phân hệ 3: CRM & Báo giá Nhanh',
+            short: 'Tạo đơn & Hồ sơ 360°',
+            summary: 'Tự động tạo mã đơn AN-WS-1042, khớp SĐT vào hồ sơ khách hàng Minh Anh và ghi nhận thanh toán thành công qua VietQR.',
+            records: [
+              ['Mã đơn hàng', 'AN-WS-1042 (Kênh: Website Đặt chỗ 24/7)'],
+              ['Hồ sơ khách hàng', 'Minh Anh — SĐT chuẩn hóa (Lưu lịch sử 360°)'],
+              ['Thanh toán', '900.000đ — Xác nhận tự động trong 5 giây'],
+              ['Phát hành vé', 'Tự động gửi Vé QR qua Zalo ZNS ngay lập tức']
+            ],
+            note: 'Toàn bộ quy trình từ chọn ca đến nhận vé diễn ra tự động không cần nhân sự trực.'
+          },
+          {
+            sys: 'Phân hệ 4: Điều phối & Hiện trường',
+            short: 'Đẩy Manifest & Check-in QR',
+            summary: 'Tự động cập nhật tên khách vào danh sách ca 14:00 trên Ứng dụng Hiện trường của nghệ nhân và ghi nhận check-in khi khách quét mã QR.',
+            records: [
+              ['Phiếu xưởng Workshop', 'Đã thông báo Xưởng Gốm chuẩn bị thêm 2 bộ đất sét'],
+              ['Danh sách ca 14:00', 'Tự đồng bộ lên điện thoại Nghệ nhân Tuấn trước 4h'],
+              ['Check-in thực tế', '13:52 — Nghệ nhân quét QR thành công (Đã có mặt)'],
+              ['Hậu mãi tự động', 'T+3h tự gửi khảo sát 1 chạm & gợi ý Tour liên quan']
+            ],
+            note: 'Nghệ nhân và điều hành nắm chính xác số khách có mặt theo thời gian thực.'
+          },
+          {
+            sys: 'Phân hệ 5: Sổ cái Tài chính & Công nợ',
+            short: 'Chốt Lãi gộp buổi học',
+            summary: 'Tự động ghi nhận doanh thu thực thu, giá vốn phải trả xưởng Workshop và cập nhật biên lợi nhuận buổi học lên báo cáo.',
+            records: [
+              ['Doanh thu thực thu', '900.000đ (Đã đối khớp giao dịch ngân hàng)'],
+              ['Giá vốn Xưởng Workshop', '440.000đ (Tự đưa vào công nợ cuối tháng)'],
+              ['Hoa hồng đại lý', '0đ (Khách đặt trực tiếp trên Website)'],
+              ['Lãi gộp thực tế đơn', '460.000đ (Biên lãi gộp: 51,1%)']
+            ],
+            note: 'Kế toán không cần nhập tay; Ban lãnh đạo thấy ngay hiệu quả của từng ca Workshop.'
+          }
+        ]
+      },
+      {
+        id: 'tour_combo',
+        badge: 'Mẫu B — Qua Đối tác giới thiệu',
+        title: 'Đơn Tour ghép kết hợp Workshop (Do Khách sạn đối tác đặt hộ — 04 khách)',
+        code: 'AN-TR-2088',
+        steps: [
+          {
+            sys: 'Phân hệ 1: Sản phẩm & Bảng giá Hợp đồng',
+            short: 'Lấy giá Tour + Workshop & % Đại lý',
+            summary: 'Lấy giá gói Tour Làng nghề 1 ngày có ghép Workshop buổi chiều, kèm bảng giá vốn nhà xe/nhà hàng/xưởng và mức hoa hồng 15% của khách sạn đối tác.',
+            records: [
+              ['Dịch vụ đặt', 'Tour Làng nghề 1 ngày + Ghép Workshop chiều (04 khách)'],
+              ['Tổng giá bán', '4.800.000đ (1.200.000đ / khách)'],
+              ['Cấu thành giá vốn', 'Xe 16 chỗ + HDV + Ăn trưa + Suất Workshop (2.960.000đ)'],
+              ['Chính sách đối tác', 'Khách sạn Phố Cổ — Chiết khấu hoa hồng 15% (720.000đ)']
+            ],
+            note: 'Mọi cấu phần giá vốn và tỷ lệ hoa hồng của từng đại lý đều tự động áp dụng chuẩn xác.'
+          },
+          {
+            sys: 'Phân hệ 2: Lịch chạy & Phân bổ Nguồn lực',
+            short: 'Khóa chỗ Tour + Ca Workshop + Xe',
+            summary: 'Đồng thời trừ 4 chỗ trên lịch khởi hành Tour Chủ nhật, giữ 4 ghế tại ca Workshop 14:30 và gán HDV cùng xe đón khách.',
+            records: [
+              ['Lịch khởi hành Tour', 'Chủ nhật, 06/12 — Đã chốt 12/14 khách'],
+              ['Ca Workshop ghép kèm', 'Ca 14:30 cùng ngày — Tự động khóa 4 ghế cho đoàn Tour'],
+              ['Nguồn lực phân bổ', 'HDV Minh + Xe 16 chỗ (Không xung đột lịch khác)'],
+              ['Đồng bộ đa kênh', 'Tự cập nhật số chỗ còn lại (2 chỗ) lên Website & OTA']
+            ],
+            note: 'Quản lý trơn tru việc ghép Workshop vào trong lịch trình Tour mà không lo trùng giờ.'
+          },
+          {
+            sys: 'Phân hệ 3: CRM & Báo giá Nhanh',
+            short: 'Ghi nhận đơn từ Cổng Đại lý',
+            summary: 'Lễ tân khách sạn đối tác đặt hộ trên Cổng Đối tác; hệ thống tự tạo mã AN-TR-2088, gắn mã khách sạn và lưu ghi chú ăn chay của khách.',
+            records: [
+              ['Mã hồ sơ đơn hàng', 'AN-TR-2088 (Nguồn: Cổng Đối tác — KS Phố Cổ)'],
+              ['Hồ sơ khách hàng', 'Nhóm khách gia đình (Ghi chú: 01 khách ăn chay)'],
+              ['Hình thức thanh toán', 'Khách sạn thu hộ — Đối soát công nợ cuối tháng'],
+              ['Trạng thái', 'Đã xác nhận -> Tự chuyển sang Phòng Điều hành']
+            ],
+            note: 'Ghi chú ăn chay và điểm đón tại khách sạn đi xuyên suốt hồ sơ, không bao giờ bị sót.'
+          },
+          {
+            sys: 'Phân hệ 4: Điều phối & Hiện trường',
+            short: 'Phát 3 Phiếu NCC & Manifest HDV',
+            summary: 'Tự tách 3 phiếu đặt dịch vụ gửi Nhà xe, Nhà hàng (báo 1 suất chay) và Xưởng Workshop; đồng bộ danh sách đón khách xuống App của HDV.',
+            records: [
+              ['Phiếu Nhà xe & Nhà hàng', 'Đã bấm xác nhận 1 chạm (Báo sẵn 1 suất ăn chay)'],
+              ['Phiếu Xưởng Workshop', 'Đã xác nhận đón 4 khách từ đoàn Tour lúc 14:30'],
+              ['Ứng dụng HDV Minh', 'Quét QR đón đủ 4 khách tại sảnh KS Phố Cổ lúc 08:00'],
+              ['Chi phí phát sinh', 'HDV chụp hóa đơn nước uống thêm 120.000đ gửi duyệt']
+            ],
+            note: 'Điều hành giám sát toàn bộ 3 nhà cung cấp và tiến độ đoàn trên 1 màn hình duy nhất.'
+          },
+          {
+            sys: 'Phân hệ 5: Sổ cái Tài chính & Công nợ',
+            short: 'Đối soát 2 chiều & Lãi gộp',
+            summary: 'Ghi nhận công nợ phải thu từ khách sạn đối tác (đã trừ hoa hồng), công nợ phải trả 3 nhà cung cấp và chi phí phát sinh để chốt lãi gộp.',
+            records: [
+              ['Doanh thu bán hàng', '4.800.000đ (Phải thu KS Phố Cổ sau hoa hồng: 4.080.000đ)'],
+              ['Hoa hồng KS Phố Cổ', '720.000đ (Tự chốt khi đơn đạt trạng thái Hoàn thành)'],
+              ['Giá vốn NCC + Phát sinh', '2.960.000đ + 120.000đ = 3.080.000đ'],
+              ['Lãi gộp thực tế đơn', '1.000.000đ (Biên lãi gộp: 20,8%)']
+            ],
+            note: 'Cuối tháng hệ thống tự xuất bảng đối soát minh bạch cho cả khách sạn đối tác và các nhà cung cấp.'
+          }
+        ]
+      }
+    ];
+
+    let coreMode = 'structure';
+    let activeSubsys = 0;
+    let activeTraceCase = 0;
+    let activeTraceStep = 0;
+    let traceAutoTimer = null;
+
+    function stopTraceAutoPlay() {
+      if (traceAutoTimer) {
+        clearInterval(traceAutoTimer);
+        traceAutoTimer = null;
+      }
+    }
+
+    function toggleTraceAutoPlay() {
+      if (traceAutoTimer) {
+        stopTraceAutoPlay();
+        renderCoreTrace();
+      } else {
+        traceAutoTimer = setInterval(() => {
+          if (activeTraceStep < 4) {
+            activeTraceStep++;
+            renderCoreTrace();
+          } else {
+            stopTraceAutoPlay();
+            renderCoreTrace();
+          }
+        }, 2400);
+        renderCoreTrace();
+      }
+    }
+
+    function renderCoreModeTabs() {
+      document.getElementById('coreModeTabs').querySelectorAll('.pill-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === coreMode);
+      });
+      document.getElementById('coreModeStructure').style.display = coreMode === 'structure' ? 'block' : 'none';
+      document.getElementById('coreModeTrace').style.display = coreMode === 'trace' ? 'block' : 'none';
+      if (coreMode !== 'trace') stopTraceAutoPlay();
+    }
+
+    function renderCoreStructure() {
+      const list = document.getElementById('subsysList');
+      list.innerHTML = SUBSYSTEMS.map((s, i) => `
+        <button type="button" class="subsys-btn ${i === activeSubsys ? 'active' : ''}" data-sub="${i}">
+          <span class="subsys-num">${s.num}</span>
+          <div>
+            <div style="font-size:13px; font-weight:700; line-height:1.25;">${s.name}</div>
+            <div style="font-size:11.5px; opacity:${i === activeSubsys ? '0.9' : '0.76'}; margin-top:2px;">${s.short}</div>
+          </div>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('.subsys-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSubsys = Number(btn.dataset.sub);
+          renderCoreStructure();
+        });
+      });
+
+      const curr = SUBSYSTEMS[activeSubsys];
+      document.querySelectorAll('[data-io]').forEach(el => el.classList.toggle('active-io', curr.inputs.includes(el.dataset.io)));
+      document.querySelectorAll('[data-out]').forEach(el => el.classList.toggle('active-io', curr.outputs.includes(el.dataset.out)));
+
+      document.getElementById('subsysDetailGrid').innerHTML = `
+        <div class="detail-block" style="border-top:3px solid var(--brand);">
+          <span class="detail-label" style="color:var(--brand);">1. Quản lý những gì?</span>
+          <p style="font-size:12.5px; color:var(--text-main); line-height:1.55;">${curr.manages}</p>
+        </div>
+        <div class="detail-block" style="border-top:3px solid var(--alert);">
+          <span class="detail-label" style="color:var(--alert);">2. Thay thế việc thủ công nào?</span>
+          <p style="font-size:12.5px; color:var(--text-main); line-height:1.55;">${curr.replaces}</p>
+        </div>
+        <div class="detail-block" style="border-top:3px solid var(--amber);">
+          <span class="detail-label" style="color:#8F5E0E;">3. Kết nối với phân hệ nào?</span>
+          <p style="font-size:12.5px; color:var(--text-main); line-height:1.55;">${curr.connects}</p>
+        </div>
+      `;
+    }
+
+    function renderCoreTrace() {
+      const picker = document.getElementById('traceCasePicker');
+      picker.innerHTML = TRACE_CASES.map((c, i) => `
+        <button type="button" class="trace-case-btn ${i === activeTraceCase ? 'active' : ''}" data-case="${i}">
+          <span style="font-size:11px; font-weight:700; text-transform:uppercase; color:${i === activeTraceCase ? 'var(--brand)' : '#8F5E0E'};">${c.badge} &bull; Mã ${c.code}</span>
+          <div style="font-size:13.5px; font-weight:700; color:var(--text-main); margin-top:4px; line-height:1.35;">${c.title}</div>
+        </button>
+      `).join('');
+
+      picker.querySelectorAll('.trace-case-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopTraceAutoPlay();
+          activeTraceCase = Number(btn.dataset.case);
+          activeTraceStep = 0;
+          renderCoreTrace();
+        });
+      });
+
+      const currCase = TRACE_CASES[activeTraceCase];
+      const stepsBar = document.getElementById('traceStepsBar');
+      stepsBar.innerHTML = currCase.steps.map((st, i) => `
+        <button type="button" class="trace-step-btn ${i === activeTraceStep ? 'active' : ''}" data-step="${i}">
+          <div style="font-size:10.5px; font-weight:700; opacity:0.82;">PHÂN HỆ ${i + 1}</div>
+          <div style="font-size:12px; font-weight:700; margin-top:2px; line-height:1.3;">${st.short}</div>
+        </button>
+      `).join('');
+
+      stepsBar.querySelectorAll('.trace-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopTraceAutoPlay();
+          activeTraceStep = Number(btn.dataset.step);
+          renderCoreTrace();
+        });
+      });
+
+      const step = currCase.steps[activeTraceStep];
+      document.getElementById('traceRecordCard').innerHTML = `
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px;">
+            <span style="font-size:13.5px; font-weight:700; color:var(--brand);">${step.sys}</span>
+            <span style="font-size:11.5px; font-weight:700; background:#FFFFFF; border:1px solid var(--border); padding:3px 9px; border-radius:999px;">Đơn ${currCase.code}</span>
+          </div>
+          <table class="kv-table">
+            <tbody>
+              ${step.records.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:11px;">
+          <div class="detail-block">
+            <span class="detail-label" style="color:var(--brand);">Hành động tại phân hệ này</span>
+            <p style="font-size:13px; color:var(--text-main); line-height:1.55;">${step.summary}</p>
+          </div>
+          <div class="detail-block" style="border-left:3px solid var(--amber);">
+            <span class="detail-label" style="color:#8F5E0E;">Giá trị tối ưu</span>
+            <p style="font-size:13px; color:var(--text-main); line-height:1.55;">${step.note}</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="icon-btn" onclick="stepTrace(-1)" ${activeTraceStep === 0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>&larr; Bước trước</button>
+            <button type="button" class="icon-btn" style="border-color:var(--amber); color:#8F5E0E; background:var(--amber-soft);" onclick="toggleTraceAutoPlay()">
+              ${traceAutoTimer ? 'Tạm dừng' : 'Chạy tự động'}
+            </button>
+            <button type="button" class="icon-btn" style="background:var(--brand); color:#FFFFFF; border-color:var(--brand);" onclick="stepTrace(1)" ${activeTraceStep === 4 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>Bước tiếp &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function stepTrace(delta) {
+      stopTraceAutoPlay();
+      const next = activeTraceStep + delta;
+      if (next >= 0 && next < 5) {
+        activeTraceStep = next;
+        renderCoreTrace();
+      }
+    }
+
+    document.getElementById('coreModeTabs').querySelectorAll('.pill-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        coreMode = btn.dataset.mode;
+        renderCoreModeTabs();
+      });
+    });
+
+    // =========================================================================
+    // SLIDE 6: 4 ỨNG DỤNG MẶT TIỀN
+    // =========================================================================
+    const FRONTEND_APPS = [
+      {
+        num: 'Ứng dụng 01',
+        title: 'Cổng Đặt chỗ Trực tuyến',
+        short: 'Biến website đăng tin thành cửa hàng đặt chỗ 24/7 cho Tour & Workshop.',
+        who: 'Khách hàng cá nhân, gia đình và nhóm khách tìm kiếm, đặt dịch vụ trực tiếp.',
+        actions: [
+          'Xem lịch chạy và số chỗ trống thực tế theo ngày hoặc theo khung giờ.',
+          'Gộp giỏ hàng đặt cùng lúc Tour, Workshop và các dịch vụ cộng thêm.',
+          'Thanh toán trực tuyến qua VietQR hoặc thẻ và nhận vé mã QR ngay lập tức.'
+        ],
+        benefit: 'Khách tự đặt mọi lúc mà không phải chờ nhân viên trực tin nhắn; giảm mạnh tỷ lệ rơi rớt đơn ngoài giờ hành chính.'
+      },
+      {
+        num: 'Ứng dụng 02',
+        title: 'Cổng Tự phục vụ Khách hàng',
+        short: 'Đường link thông minh gắn sẵn trên vé điện tử, mở ngay trên điện thoại.',
+        who: 'Khách hàng đã hoàn tất đặt chỗ chuẩn bị tham gia Tour hoặc Workshop.',
+        actions: [
+          'Xem vé mã QR, lịch trình chi tiết và bản đồ chỉ đường tới điểm hẹn.',
+          'Tự đổi khung giờ hoặc hủy theo đúng chính sách đã cấu hình.',
+          'Cập nhật ghi chú ăn chay, dị ứng và đặt thêm Workshop địa phương đi kèm.'
+        ],
+        benefit: 'Giảm tải lượng tin nhắn hỏi lại thông tin cơ bản cho bộ phận CSKH, đồng thời tạo trải nghiệm chuyên nghiệp cho khách.'
+      },
+      {
+        num: 'Ứng dụng 03',
+        title: 'Cổng Đối tác Hai chiều',
+        short: 'Tách rõ 2 không gian: Cổng Đại lý/Khách sạn và Cổng Nhà cung cấp.',
+        who: 'Hai nhóm đối tác B2B: (1) Đại lý, CTV, lễ tân khách sạn bán hộ; (2) Nhà xe, nhà hàng, nghệ nhân, xưởng workshop.',
+        actions: [
+          'Cổng Đại lý/Khách sạn: Xem lịch trống thực tế, đặt hộ khách, lấy link giới thiệu và theo dõi hoa hồng minh bạch.',
+          'Cổng Nhà cung cấp: Nhận phiếu đặt dịch vụ, bấm xác nhận 1 chạm trên điện thoại và xem bảng đối soát công nợ tháng.'
+        ],
+        benefit: 'Mở rộng kênh bán qua đối tác mà không tốn chi phí quảng cáo; xóa bỏ tình trạng nhắn tin xác nhận rời rạc với nhà cung cấp.'
+      },
+      {
+        num: 'Ứng dụng 04',
+        title: 'Cổng Cộng tác viên',
+        short: 'Sổ tay điện tử trên điện thoại dành riêng cho HDV và nghệ nhân đứng lớp.',
+        who: 'Hướng dẫn viên du lịch, nghệ nhân đứng lớp Workshop và nhân sự điều phối tại điểm.',
+        actions: [
+          'Xem danh sách đoàn (Manifest) kèm ghi chú ăn uống, dị ứng — hoạt động mượt cả khi mất sóng.',
+          'Quét mã QR trên vé của khách để check-in nhanh, tự cập nhật trạng thái về văn phòng.',
+          'Chụp ảnh hóa đơn chi phí phát sinh gửi thẳng về bộ phận kế toán duyệt.'
+        ],
+        benefit: 'Không còn in danh sách giấy hay thất lạc hóa đơn; văn phòng nắm chính xác tình hình đón khách theo thời gian thực.'
+      }
+    ];
+
+    let activeAppIdx = 0;
+    function renderFrontendApps() {
+      const grid = document.getElementById('appsGrid');
+      grid.innerHTML = FRONTEND_APPS.map((a, i) => `
+        <button type="button" class="app-tab-card ${i === activeAppIdx ? 'active' : ''}" data-app="${i}">
+          <span style="font-size:11px; font-weight:700; text-transform:uppercase; opacity:${i === activeAppIdx ? '0.88' : '1'}; color:${i === activeAppIdx ? '#FDF6E9' : 'var(--brand)'};">${a.num}</span>
+          <div style="font-size:14px; font-weight:700; line-height:1.3;">${a.title}</div>
+          <div style="font-size:12px; opacity:0.84; line-height:1.45;">${a.short}</div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.app-tab-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAppIdx = Number(btn.dataset.app);
+          renderFrontendApps();
+        });
+      });
+
+      const curr = FRONTEND_APPS[activeAppIdx];
+      document.getElementById('appDetailPanel').innerHTML = `
+        <div class="detail-block">
+          <span class="detail-label" style="color:var(--brand);">Đối tượng sử dụng</span>
+          <p style="font-size:13.5px; color:var(--text-main); line-height:1.6;">${curr.who}</p>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label" style="color:#8F5E0E;">Chức năng chính</span>
+          <ul style="padding-left:16px; display:flex; flex-direction:column; gap:7px; font-size:13px; color:var(--text-main); line-height:1.5;">
+            ${curr.actions.map(ac => `<li>${ac}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="detail-block" style="border-left:3px solid var(--brand);">
+          <span class="detail-label" style="color:var(--brand);">Điểm tối ưu so với cách làm cũ</span>
+          <p style="font-size:13.5px; color:var(--text-main); line-height:1.6;">${curr.benefit}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SLIDE 7: BỨC TRANH TOÀN TRÌNH 4 TẦNG
+    // =========================================================================
+    const ECO_STORIES = {
+      all: {
+        summary: '<strong>Toàn cảnh 4 tầng kết nối:</strong> Ứng dụng Mặt tiền (Tầng 1) đổ dữ liệu về Lõi Quản trị Trung tâm 5 phân hệ (Tầng 2), được Trạm Tự động hóa &amp; AI hỗ trợ 24/7 (Tầng 3) và liên thông trực tiếp với các Hệ thống Ngoài (Tầng 4). Bấm vào từng khối để xem giải thích.',
+        nodes: null
+      },
+      sales: {
+        summary: '<strong>1. Luồng Bán hàng &amp; Marketing tự động:</strong> Trạm AI quét lịch còn chỗ để đăng bài Mạng xã hội và trực tin nhắn -> Khách tự đặt trên Website hoặc AI đọc email tạo hồ sơ CRM -> Hệ thống kiểm tra lịch trống, thu tiền VietQR/Thẻ và xuất vé tự động.',
+        nodes: ['web', 'partner', 'p1', 'p2', 'p3', 'auto_social', 'ai_read', 'ext_ota', 'ext_pay', 'ext_chat', 'ext_social']
+      },
+      ops: {
+        summary: '<strong>2. Luồng Điều phối, Đối tác &amp; Hiện trường:</strong> Đơn chốt tự phát phiếu đặt dịch vụ sang Cổng Đối tác (NCC bấm xác nhận 1 chạm) -> Cảnh báo chậm xác nhận &amp; thời tiết xấu -> Đẩy Manifest xuống App Hiện trường để HDV/nghệ nhân quét QR check-in.',
+        nodes: ['partner', 'field', 'p2', 'p4', 'ai_read', 'ops_bot', 'ext_ota', 'ext_legal']
+      },
+      finance: {
+        summary: '<strong>3. Luồng Chăm sóc Khách hàng &amp; Tài chính:</strong> Chuỗi Zalo ZNS tự gửi vé, nhắc lịch và phân luồng đánh giá 1–5 sao -> Hóa đơn hiện trường tự đọc đổ vào Sổ cái chốt Lãi gộp từng chuyến, đối soát công nợ đối tác và xuất hóa đơn điện tử.',
+        nodes: ['portal', 'field', 'p3', 'p5', 'cskh_bot', 'ai_read', 'ext_pay', 'ext_chat', 'ext_social', 'ext_legal']
+      }
+    };
+
+    const ECO_LAYERS = [
+      {
+        title: 'Tầng 1 — Điểm chạm Người dùng (4 Ứng dụng Mặt tiền)',
+        gridClass: 'eco-grid-4',
+        nodes: [
+          { id: 'web', label: 'Website Booking', role: 'Cổng đặt chỗ trực tuyến 24/7 cho Tour & Workshop.', io: 'Nhận yêu cầu đặt -> Trả vé QR & xác nhận thanh toán.', opt: 'Chuyển website tĩnh thành kênh tự chốt đơn liên tục.' },
+          { id: 'portal', label: 'Cổng Khách hàng', role: 'Trang cá nhân gắn trên vé để xem QR, bản đồ, tự đổi lịch.', io: 'Nhận dữ liệu từ đơn hàng -> Khách tự cập nhật lưu ý.', opt: 'Giảm tải hỏi đáp thủ công cho đội CSKH.' },
+          { id: 'partner', label: 'Cổng Đối tác 2 chiều', role: 'Không gian riêng cho Đại lý đặt hộ và NCC xác nhận 1 chạm.', io: 'Đại lý đẩy đơn vào / NCC nhận phiếu đặt & đối soát.', opt: 'Mở rộng kênh bán và xóa cảnh nhắn Zalo hỏi từng NCC.' },
+          { id: 'field', label: 'App Hiện trường', role: 'Công cụ cho HDV/nghệ nhân xem đoàn, check-in QR, chụp hóa đơn.', io: 'Nhận Manifest từ Điều hành -> Trả trạng thái check-in & chi phí.', opt: 'Hoạt động mượt cả khi mất sóng, không thất lạc hóa đơn.' }
+        ]
+      },
+      {
+        title: 'Tầng 2 — Lõi Quản trị Trung tâm (5 Phân hệ Cốt lõi)',
+        gridClass: 'eco-grid-5',
+        nodes: [
+          { id: 'p1', label: '1. Sản phẩm & Giá', role: 'Quản lý danh mục Tour, Workshop, giá vốn NCC và chiết khấu đại lý.', io: 'Bảng giá hợp đồng -> Cấp giá chuẩn cho mọi kênh.', opt: 'Báo giá chính xác 100%, không nhầm giá cũ.' },
+          { id: 'p2', label: '2. Lịch & Nguồn lực', role: 'Quản lý lịch khởi hành, khung giờ và phân bổ HDV/nghệ nhân/xe/phòng.', io: 'Lịch chạy & sức chứa -> Đồng bộ chỗ trống đa kênh.', opt: 'Triệt tiêu trùng lịch nguồn lực và bán lố chỗ.' },
+          { id: 'p3', label: '3. CRM & Báo giá', role: 'Hồ sơ khách hàng 360° hợp nhất và công cụ kéo-thả báo giá nhanh.', io: 'Lead đa kênh -> Hồ sơ khách & báo giá chuẩn.', opt: 'Lưu trọn lịch sử khách, tăng tốc độ chốt đơn.' },
+          { id: 'p4', label: '4. Điều phối', role: 'Phát lệnh đặt NCC, theo dõi xác nhận và quản lý đoàn chạy trong ngày.', io: 'Đơn đã chốt -> Phiếu đặt NCC & Manifest hiện trường.', opt: 'Kiểm soát toàn bộ chuyến chạy trên 1 màn hình.' },
+          { id: 'p5', label: '5. Sổ cái Tài chính', role: 'Ghi nhận thực thu, giá vốn, hoa hồng, chi phí phát sinh và lãi gộp.', io: 'Giao dịch thu/chi -> Báo cáo lãi lỗ & công nợ tháng.', opt: 'Chốt lãi gộp từng chuyến ngay lập tức, giảm làm Excel.' }
+        ]
+      },
+      {
+        title: 'Tầng 3 — Trạm Tự động hóa & AI (Chạy ngầm 24/7)',
+        gridClass: 'eco-grid-4',
+        nodes: [
+          { id: 'auto_social', label: 'Đăng Social & AI trực tin', role: 'Quét lịch còn chỗ để tự đăng bài Mạng xã hội và trả lời khách 24/7.', io: 'Lịch còn chỗ từ Lõi -> Bài đăng kèm link đặt chỗ.', opt: 'Tăng tỷ lệ lấp đầy chỗ trống tự động.' },
+          { id: 'ai_read', label: 'AI đọc Email & Hóa đơn', role: 'Tự đọc email hỏi dịch vụ, voucher đối tác và ảnh chụp hóa đơn giấy.', io: 'Email / Ảnh hóa đơn -> Dữ liệu chuẩn vào CRM & Sổ cái.', opt: 'Xóa bỏ hoàn toàn khâu gõ tay nhập liệu.' },
+          { id: 'ops_bot', label: 'Điều phối NCC & Cảnh báo', role: 'Tự gửi phiếu NCC 1 chạm, báo chậm xác nhận, báo thời tiết & mức hòa vốn.', io: 'Lịch chạy & Thời tiết -> Cảnh báo sớm cho Điều hành.', opt: 'Chủ động phòng ngừa rủi ro trước giờ khởi hành.' },
+          { id: 'cskh_bot', label: 'CSKH ZNS & Lọc đánh giá', role: 'Gửi vé, nhắc lịch T-24h/T-2h, phân luồng đánh giá 1–5 sao và bán chéo.', io: 'Trạng thái đơn -> Tin ZNS & phiếu CSKH khẩn (1–3★).', opt: 'Giữ uy tín công khai và tăng khách quay lại.' }
+        ]
+      },
+      {
+        title: 'Tầng 4 — Kết nối Hệ thống Ngoài',
+        gridClass: 'eco-grid-5',
+        nodes: [
+          { id: 'ext_ota', label: 'Sàn OTA Quốc tế', role: 'Klook, Viator, GetYourGuide kết nối qua chuẩn chung.', io: 'Đồng bộ lịch trống & đơn hàng 2 chiều.', opt: 'Đón khách quốc tế tự động, không lo bán lố chỗ.' },
+          { id: 'ext_pay', label: 'VietQR & Thanh toán', role: 'Ngân hàng nội địa VietQR và cổng thẻ quốc tế.', io: 'Khách chuyển khoản -> Xác nhận đơn trong vài giây.', opt: 'Tự động gạch nợ, xuất vé tức thời.' },
+          { id: 'ext_chat', label: 'Zalo / Email / Chat', role: 'Zalo ZNS/OA, Email, Facebook Messenger, WhatsApp.', io: 'Gom tin nhắn về CRM & gửi thông báo tự động.', opt: 'Giao tiếp với khách trên đúng kênh quen thuộc.' },
+          { id: 'ext_social', label: 'Mạng xã hội & Ads', role: 'Facebook, Instagram, Google Maps, hệ thống Quảng cáo.', io: 'Đăng bài tự động, kéo đánh giá 5 sao & đo hiệu quả.', opt: 'Tối ưu chi phí tìm kiếm khách hàng mới.' },
+          { id: 'ext_legal', label: 'Hóa đơn & Bảo hiểm', role: 'Hóa đơn điện tử, Bảo hiểm du lịch và Dữ liệu thời tiết.', io: 'Tự xuất VAT, nộp danh sách bảo hiểm & lấy dự báo.', opt: 'Giảm thủ tục giấy tờ hành chính.' }
+        ]
+      }
+    ];
+
+    const ECO_NODE_MAP = {};
+    ECO_LAYERS.forEach((l, li) => l.nodes.forEach(n => { ECO_NODE_MAP[n.id] = { ...n, layerIdx: li + 1 }; }));
+
+    let activeEcoStory = 'all';
+    let selectedEcoNode = 'p2';
+
+    function renderEcosystem() {
+      document.getElementById('ecoFilters').querySelectorAll('.pill-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.story === activeEcoStory);
+      });
+
+      const story = ECO_STORIES[activeEcoStory];
+      document.getElementById('ecoStorySummary').innerHTML = story.summary;
+
+      const mount = document.getElementById('ecoLayersMount');
+      mount.innerHTML = ECO_LAYERS.map((layer, idx) => `
+        <div class="eco-layer">
+          <div class="eco-layer-title">${layer.title}</div>
+          <div class="${layer.gridClass}">
+            ${layer.nodes.map(n => {
+              const inStory = !story.nodes || story.nodes.includes(n.id);
+              const isSel = n.id === selectedEcoNode;
+              let cls = 'eco-node';
+              if (isSel) cls += ' selected';
+              else if (story.nodes && inStory) cls += ' highlighted';
+              else if (story.nodes && !inStory) cls += ' dimmed';
+              return `<button type="button" class="${cls}" data-node="${n.id}">${n.label}</button>`;
+            }).join('')}
+          </div>
+        </div>
+        ${idx < ECO_LAYERS.length - 1 ? `
+          <div class="eco-arrow-row" aria-hidden="true">
+            <svg width="18" height="8" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3 12 9 18 3"/></svg>
+          </div>
+        ` : ''}
+      `).join('');
+
+      mount.querySelectorAll('.eco-node').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedEcoNode = btn.dataset.node;
+          renderEcosystem();
+        });
+      });
+
+      const curr = ECO_NODE_MAP[selectedEcoNode];
+      document.getElementById('ecoInspector').innerHTML = `
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px;">Tầng ${curr.layerIdx} / 4</span>
+          <h3 style="font-size:15.5px; font-weight:800; color:var(--text-main); line-height:1.3;">${curr.label}</h3>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label" style="color:var(--brand);">Vai trò thực tế</span>
+          <p style="font-size:12.5px; color:var(--text-main); line-height:1.52;">${curr.role}</p>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label" style="color:#8F5E0E;">Đầu vào &rarr; Đầu ra</span>
+          <p style="font-size:12.5px; color:var(--text-main); line-height:1.52;">${curr.io}</p>
+        </div>
+        <div class="detail-block" style="border-left:3px solid var(--brand);">
+          <span class="detail-label" style="color:var(--brand);">Điểm tối ưu chính</span>
+          <p style="font-size:12.5px; color:var(--text-main); line-height:1.52;">${curr.opt}</p>
+        </div>
+      `;
+    }
+
+    document.getElementById('ecoFilters').querySelectorAll('.pill-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeEcoStory = btn.dataset.story;
+        const allowed = ECO_STORIES[activeEcoStory].nodes;
+        if (allowed && !allowed.includes(selectedEcoNode)) selectedEcoNode = allowed[0];
+        renderEcosystem();
+      });
+    });
+
+    // =========================================================================
+    // SLIDE 8: THAM KHẢO THỊ TRƯỜNG & SO SÁNH 6 NỀN TẢNG + ĐỀ XUẤT
+    // =========================================================================
+    const BENCHMARKS = [
+      { name: 'Bókun', region: 'global', tourWs: ['yes', 'Tốt'], partner: ['yes', 'Mạnh B2B'], zalo: ['no', 'Không có'], ai: ['no', 'Hạn chế'], vn: ['no', 'Khó tùy biến'] },
+      { name: 'TrekkSoft', region: 'global', tourWs: ['yes', 'Tốt'], partner: ['yes', 'Có POS đối tác'], zalo: ['no', 'Không có'], ai: ['no', 'Hạn chế'], vn: ['no', 'Khó tùy biến'] },
+      { name: 'Peek Pro', region: 'global', tourWs: ['yes', 'Mạnh Workshop'], partner: ['part', 'Cơ bản'], zalo: ['no', 'Không có'], ai: ['part', 'Cơ bản'], vn: ['no', 'Khó tùy biến'] },
+      { name: 'Rezdy', region: 'global', tourWs: ['yes', 'Tốt'], partner: ['yes', 'Mạnh đại lý'], zalo: ['no', 'Không có'], ai: ['no', 'Hạn chế'], vn: ['no', 'Khó tùy biến'] },
+      { name: 'TravelMaster', region: 'vn', tourWs: ['part', 'Thiên về Tour'], partner: ['part', 'Nội bộ là chính'], zalo: ['part', 'Cơ bản'], ai: ['no', 'Chưa sâu'], vn: ['yes', 'Sát nghiệp vụ VN'] },
+      { name: 'Nhanh Travel', region: 'vn', tourWs: ['part', 'Thiên về Tour'], partner: ['part', 'Cơ bản'], zalo: ['part', 'Có kết nối'], ai: ['no', 'Chưa sâu'], vn: ['yes', 'Sát nghiệp vụ VN'] },
+      { name: 'Hệ thống Đề xuất', region: 'proposed', tourWs: ['yes', 'Quản lý đồng thời'], partner: ['yes', '2 chiều NCC & Đại lý'], zalo: ['yes', 'Tích hợp sâu'], ai: ['yes', 'Email, Social, Hóa đơn'], vn: ['yes', 'Tùy biến trọn vẹn'] }
+    ];
+
+    let activeBenchRegion = 'all';
+    function renderBenchCell(arr) {
+      const cls = arr[0] === 'yes' ? 'badge-yes' : (arr[0] === 'part' ? 'badge-part' : 'badge-no');
+      const icon = arr[0] === 'yes' ? '&#10003; ' : (arr[0] === 'part' ? '&#9679; ' : '&#10005; ');
+      return `<span class="${cls}">${icon}${arr[1]}</span>`;
+    }
+
+    function renderBenchmarks() {
+      document.getElementById('benchFilters').querySelectorAll('.pill-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.region === activeBenchRegion);
+      });
+
+      const rows = BENCHMARKS.filter(b => b.region === 'proposed' || activeBenchRegion === 'all' || b.region === activeBenchRegion);
+      document.getElementById('benchBody').innerHTML = rows.map(b => `
+        <tr class="${b.region === 'proposed' ? 'highlight-row' : ''}">
+          <td>
+            <strong style="color:${b.region === 'proposed' ? 'var(--brand)' : 'var(--text-main)'};">${b.name}</strong>
+            ${b.region !== 'proposed' ? `<div style="font-size:10.5px; color:var(--text-sub);">${b.region === 'vn' ? 'Việt Nam' : 'Quốc tế'}</div>` : '<div style="font-size:10.5px; color:var(--brand);">Xây dựng đồng bộ</div>'}
+          </td>
+          <td>${renderBenchCell(b.tourWs)}</td>
+          <td>${renderBenchCell(b.partner)}</td>
+          <td>${renderBenchCell(b.zalo)}</td>
+          <td>${renderBenchCell(b.ai)}</td>
+          <td>${renderBenchCell(b.vn)}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('benchFilters').querySelectorAll('.pill-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeBenchRegion = btn.dataset.region;
+        renderBenchmarks();
+      });
+    });
+
+    // =========================================================================
+    // SLIDE 9: LỘ TRÌNH 3 GIAI ĐOẠN & 5 BỘ PHẬN (KHÔNG CHI PHÍ / NHÂN SỰ / GÓI)
+    // =========================================================================
+    const ROADMAP_PHASES = [
+      {
+        pill: 'Giai đoạn 1 — Ưu tiên làm ngay',
+        title: 'Chuẩn hóa Lõi & Chốt đơn Tự động',
+        goal: 'Dứt điểm tình trạng nhận đơn thủ công và giảm ngay tải tin nhắn lặp lại.',
+        items: [
+          'Xây dựng kho Sản phẩm (Tour, Workshop) và Lịch chạy tập trung.',
+          'Nâng cấp Website thành Cổng Đặt chỗ trực tuyến tích hợp thanh toán tự động.',
+          'Triển khai gửi vé QR và nhắc lịch tự động qua Zalo ZNS.',
+          'Đưa vào sử dụng tính năng check-in mã QR cơ bản cho nhân sự hiện trường.'
+        ]
+      },
+      {
+        pill: 'Giai đoạn 2 — Tối ưu sâu vận hành',
+        title: 'Tự động hóa Vận hành & Đối tác',
+        goal: 'Liên thông hoàn toàn từ Kinh doanh -> Điều hành -> Đối tác -> Kế toán.',
+        items: [
+          'Triển khai CRM khách hàng 360° và công cụ kéo-thả Báo giá nhanh.',
+          'Mở Cổng Nhà cung cấp xác nhận 1 chạm và Cổng Đại lý đặt hộ.',
+          'Bật AI tự động đọc Email yêu cầu và quét ảnh hóa đơn chi phí hiện trường.',
+          'Vận hành Sổ cái tài chính: tự chốt công nợ tháng và lãi gộp từng chuyến/buổi.'
+        ]
+      },
+      {
+        pill: 'Giai đoạn 3 — Mở rộng toàn diện',
+        title: 'Mở rộng Đa kênh & Tự động hóa Toàn diện',
+        goal: 'Tăng trưởng nguồn khách đa kênh và hoàn thiện đóng gói nền tảng dài hạn.',
+        items: [
+          'Đồng bộ 2 chiều lịch trống và đơn hàng với các sàn OTA quốc tế.',
+          'Kích hoạt tự động đăng bài Mạng xã hội theo lịch còn chỗ trống.',
+          'Bật cảnh báo sớm thời tiết xấu và cảnh báo mức hòa vốn cho lịch sắp chạy.',
+          'Hoàn thiện đóng gói hệ sinh thái đồng bộ để sẵn sàng mở rộng quy mô.'
+        ]
+      }
+    ];
+
+    const DEPT_IMPACTS = [
+      {
+        name: 'Kinh doanh',
+        before: 'Phải trả lời lặp lại các câu hỏi về lịch trống/giá; tự gõ báo giá trên file rời rạc và dễ rơi rớt khách nhắn ngoài giờ.',
+        after: 'Website tự chốt đơn 24/7; kéo-thả báo giá lấy giá vốn chuẩn chỉ trong vài phút và theo dõi toàn bộ khách hàng tập trung.'
+      },
+      {
+        name: 'Điều hành',
+        before: 'Nhắn tin hỏi từng nhà cung cấp qua nhiều nhóm chat; tự dò lịch HDV/nghệ nhân/xe trên bảng tính nên dễ trùng lịch.',
+        after: 'Tự động phát phiếu đặt NCC xác nhận 1 chạm, khóa nguồn lực chống trùng và giám sát mọi chuyến chạy trên 1 màn hình.'
+      },
+      {
+        name: 'CSKH & Marketing',
+        before: 'Nhắc lịch và xin đánh giá phụ thuộc trí nhớ; khó đo hiệu quả bài đăng theo số chỗ trống thực tế.',
+        after: 'Chuỗi Zalo ZNS chăm sóc tự động toàn hành trình, lọc đánh giá 1–5 sao thông minh và tự đăng bài Social theo lịch còn chỗ.'
+      },
+      {
+        name: 'Kế toán',
+        before: 'Cuối tháng mất nhiều ngày khớp chuyển khoản, thu gom hóa đơn giấy hiện trường và cộng tay công nợ nhà cung cấp, đại lý.',
+        after: 'Tự động gạch nợ VietQR, AI đọc hóa đơn hiện trường đẩy duyệt thẳng vào Sổ cái và xuất bảng đối soát công nợ tự động.'
+      },
+      {
+        name: 'Ban Lãnh đạo',
+        before: 'Phải chờ báo cáo tổng hợp thủ công mới nắm được tình hình lấp đầy chỗ và lãi lỗ thực tế của từng dịch vụ.',
+        after: 'Nhìn rõ doanh thu, tỷ lệ lấp đầy và lãi gộp thực tế của từng Tour, từng ca Workshop theo thời gian thực.'
+      }
+    ];
+
+    let activePhase = 0;
+    let activeDept = 0;
+
+    function renderRoadmapSection() {
+      const cards = document.getElementById('phaseCards');
+      cards.innerHTML = ROADMAP_PHASES.map((p, i) => `
+        <button type="button" class="phase-btn ${i === activePhase ? 'active' : ''}" data-phase="${i}">
+          <span class="phase-pill">${p.pill}</span>
+          <div style="font-size:14px; font-weight:700; line-height:1.35;">${p.title}</div>
+        </button>
+      `).join('');
+
+      cards.querySelectorAll('.phase-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePhase = Number(btn.dataset.phase);
+          renderRoadmapSection();
+        });
+      });
+
+      const curr = ROADMAP_PHASES[activePhase];
+      document.getElementById('phaseDetailBox').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <strong style="font-size:13.5px; color:var(--brand);">Hạng mục triển khai (${curr.title})</strong>
+          <span style="font-size:12px; color:#8F5E0E; background:var(--amber-soft); padding:4px 10px; border-radius:999px; font-weight:600;">Mục tiêu: ${curr.goal}</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px;">
+          ${curr.items.map((it, idx) => `
+            <div style="display:flex; gap:9px; align-items:flex-start; background:#FFFFFF; border:1px solid var(--border); border-radius:10px; padding:9px 11px; font-size:12.5px; line-height:1.45;">
+              <span class="step-badge new">${idx + 1}</span>
+              <span>${it}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderDeptSection() {
+      const tabs = document.getElementById('deptTabs');
+      tabs.innerHTML = DEPT_IMPACTS.map((d, i) => `
+        <button type="button" class="pill-tab ${i === activeDept ? 'active' : ''}" style="padding:6px 12px; font-size:12px;" data-dept="${i}">${d.name}</button>
+      `).join('');
+
+      tabs.querySelectorAll('.pill-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDept = Number(btn.dataset.dept);
+          renderDeptSection();
+        });
+      });
+
+      const d = DEPT_IMPACTS[activeDept];
+      document.getElementById('deptCompareBox').innerHTML = `
+        <div class="detail-block" style="background:#FFF9F8; border-color:rgba(192,72,62,0.28);">
+          <span class="detail-label" style="color:var(--alert);">Trước khi tối ưu (${d.name})</span>
+          <p style="font-size:12.5px; color:var(--text-main); line-height:1.52;">${d.before}</p>
+        </div>
+        <div class="detail-block" style="background:#F3FAF7; border-color:rgba(15,92,77,0.28);">
+          <span class="detail-label" style="color:var(--brand);">Sau khi có hệ thống (${d.name})</span>
+          <p style="font-size:12.5px; color:var(--text-main); line-height:1.52;">${d.after}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SLIDE 10: CHECKLIST TƯƠNG TÁC
+    // =========================================================================
+    const CHECKLIST_ITEMS = [
+      'Rà soát & chuẩn hóa danh mục dịch vụ (Tour, Workshop), lịch chạy và bảng giá hợp đồng đối tác.',
+      'Thống nhất kịch bản tin nhắn chăm sóc khách hàng (ZNS) và mẫu phiếu xác nhận nhà cung cấp.',
+      'Chốt phạm vi ưu tiên cho Giai đoạn 1 để bắt đầu thiết kế và thử nghiệm thực tế.'
+    ];
+    const checklistState = [false, false, false];
+
+    function renderChecklist() {
+      const done = checklistState.filter(Boolean).length;
+      document.getElementById('checklistProgress').textContent = `${done} / ${CHECKLIST_ITEMS.length} hoàn thành`;
+
+      const mount = document.getElementById('checklistMount');
+      mount.innerHTML = CHECKLIST_ITEMS.map((txt, i) => `
+        <button type="button" class="check-item ${checklistState[i] ? 'checked' : ''}" onclick="toggleCheckItem(${i})">
+          <span class="check-box">${checklistState[i] ? '&#10003;' : ''}</span>
+          <span class="check-text" style="font-size:13.5px; font-weight:500; color:var(--text-main); line-height:1.48;">${txt}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleCheckItem(i) {
+      checklistState[i] = !checklistState[i];
+      renderChecklist();
+    }
+
+    // =========================================================================
+    // INIT ALL MODULES
+    // =========================================================================
+    buildNavigationUI();
+    goToSlide(0);
+    renderPainSection();
+    renderCskhSection();
+    renderCollectSection();
+    renderCoreModeTabs();
+    renderCoreStructure();
+    renderCoreTrace();
+    renderFrontendApps();
+    renderEcosystem();
+    renderBenchmarks();
+    renderRoadmapSection();
+    renderDeptSection();
+    renderChecklist();
+  </script>
+</body>
+</html>
